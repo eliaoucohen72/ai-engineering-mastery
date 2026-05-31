@@ -65,7 +65,6 @@ export const assessmentQuestions: AssessmentQuestion[] = [
 
 export function computeStartLevel(answers: number[]): number {
   if (answers.length === 0) return 1
-  const sum = answers.reduce((acc, val) => acc + val, 0)
-  const avg = sum / answers.length
-  return Math.max(1, Math.min(7, Math.round(avg)))
+  const max = Math.max(...answers)
+  return Math.max(1, Math.min(7, max))
 }
