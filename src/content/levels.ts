@@ -40,6 +40,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['GitHub Copilot', 'Cursor', 'Windsurf', 'Claude Code (basic mode)', 'Plan mode'],
+    whyItMatters: {
+      en: `The shift from "writing code" to "directing code generation" fundamentally changes the cognitive load of programming. You're no longer a typist — you're a reviewer. The quality of your output is now determined not by how fast you type, but by how well you can verify what the AI produces.\n\nThe most impactful realization at this level: the bottleneck moves from creation to verification. Developers who adapt fastest are those who become excellent at reading and evaluating code they didn't write, rather than those who try to guide the AI line by line.\n\nA well-used Agent IDE reveals something critical: the AI is not intelligent about your codebase — it is informed by whatever is in its context window. This means the quality of your interactions scales directly with how well you curate that context. Level 1-2 is where you first encounter this truth.`,
+      fr: `Le passage de "écrire du code" à "diriger la génération de code" change fondamentalement la charge cognitive de la programmation. Vous n'êtes plus un dactylographe — vous êtes un revieweur. La qualité de votre output est maintenant déterminée non pas par la vitesse à laquelle vous tapez, mais par votre capacité à vérifier ce que l'IA produit.\n\nLa réalisation la plus impactante à ce niveau : le goulot d'étranglement passe de la création à la vérification. Les développeurs qui s'adaptent le plus vite sont ceux qui deviennent excellents pour lire et évaluer du code qu'ils n'ont pas écrit.\n\nUn Agent IDE bien utilisé révèle quelque chose de critique : l'IA n'est pas intelligente par rapport à votre codebase — elle est informée par ce qui se trouve dans sa fenêtre de contexte. La qualité de vos interactions évolue donc directement avec la qualité du contexte que vous lui fournissez. C'est la vérité fondamentale que vous rencontrez pour la première fois aux niveaux 1-2.`,
+    },
+    commonMistakes: {
+      en: [
+        "Accepting Tab completions without reading them. The AI is often right but confidently wrong in subtle ways — a wrong variable name, an off-by-one, a missing null check. Autocomplete produces exactly the class of bugs that are hardest to spot in review.",
+        "Asking vague questions ('fix this code') instead of precise ones ('this function should return the filtered array but returns undefined when input is empty'). Vague inputs produce vague outputs.",
+        "Not using plan mode for multi-file changes. Any change touching more than two files should go through plan mode. Without it, you're accepting coordinated changes without understanding the full scope.",
+        "Assuming the AI understands your architecture. It only sees what's in its context window — usually the open file and nothing else. Anything outside that window is invisible to it.",
+        "Correcting AI mistakes manually without understanding them. If you fix it without understanding why it failed, you'll hit the same mistake on the next related task.",
+        "Treating the AI like a search engine instead of a pair programmer. The AI implements, refactors, and reasons about code — not just answers questions.",
+      ],
+      fr: [
+        "Accepter les complétions Tab sans les lire. L'IA se trompe de façon subtile et confiante — un mauvais nom de variable, un décalage de un, un null check manquant. L'autocomplète produit exactement la classe de bugs la plus difficile à détecter en review.",
+        "Poser des questions vagues ('corrige ce code') au lieu de précises ('cette fonction doit retourner le tableau filtré mais retourne undefined quand l'entrée est vide'). Des entrées vagues produisent des sorties vagues.",
+        "Ne pas utiliser le plan mode pour les modifications multi-fichiers. Tout changement touchant plus de deux fichiers devrait passer par le plan mode.",
+        "Supposer que l'IA comprend votre architecture. Elle ne voit que ce qui est dans sa fenêtre de contexte — généralement le fichier ouvert et rien de plus.",
+        "Corriger manuellement les erreurs de l'IA sans les comprendre. Si vous les corrigez sans comprendre pourquoi elles se sont produites, vous rencontrerez la même erreur à la prochaine tâche similaire.",
+        "Traiter l'IA comme un moteur de recherche plutôt que comme un pair programmer. L'IA implémente, refactorise et raisonne sur le code — pas seulement répond à des questions.",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "Always provide context before asking for help: paste the relevant function, the error message, and what you expected. The AI cannot infer what isn't there.",
+        "Read every Tab completion before accepting it, even one-liners. The risk is highest on completions that look exactly right but have a subtle semantic error.",
+        "Use plan mode as your default for any task involving more than one file. Read the plan, note which files it will touch, then check the files it didn't mention after execution.",
+        "Write the function signature and a doc comment describing expected behavior before asking the AI to implement. This forces precision on your end and gives the AI an unambiguous target.",
+        "When the AI produces something wrong, ask it to explain what it was trying to do. This often reveals a misunderstanding you can fix by rephrasing.",
+        "Build the habit of checking imports in every AI-generated file. The AI frequently imports things it didn't use, forgets to import things it did use, or uses packages not in your project.",
+      ],
+      fr: [
+        "Toujours fournir du contexte avant de demander de l'aide : collez la fonction pertinente, le message d'erreur, et ce que vous attendiez. L'IA ne peut pas inférer ce qui n'est pas là.",
+        "Lisez chaque complétion Tab avant de l'accepter, même les lignes simples. Le risque est le plus élevé sur les complétions qui semblent exactement correctes mais ont une erreur sémantique subtile.",
+        "Utilisez le plan mode par défaut pour toute tâche impliquant plus d'un fichier. Lisez le plan, notez quels fichiers il va toucher, puis vérifiez les fichiers non mentionnés après exécution.",
+        "Écrivez la signature de la fonction et un commentaire décrivant le comportement attendu avant de demander à l'IA d'implémenter. Cela force la précision de votre côté.",
+        "Quand l'IA produit quelque chose de faux, demandez-lui d'expliquer ce qu'elle essayait de faire. Cela révèle souvent un malentendu que vous pouvez corriger en reformulant.",
+        "Développez l'habitude de vérifier les imports dans chaque fichier généré par l'IA. L'IA importe fréquemment des choses qu'elle n'utilise pas ou oublie d'importer ce dont elle a besoin.",
+      ],
+    },
+    goingDeeper: {
+      en: `The real signal that you've moved past Level 1-2: you've caught an AI mistake before it caused a bug in production — not by reviewing every line, but because you understood the change well enough to spot the anomaly.\n\nThe question to carry forward: "Does the AI have all the context it needs to solve this correctly?" When the answer is "probably not," you're about to get a wrong answer. The solution isn't to correct wrong answers after the fact — it's to provide better context upfront. That realization is the entry point to Level 3.`,
+      fr: `Le vrai signal que vous avez dépassé les niveaux 1-2 : vous avez intercepté une erreur de l'IA avant qu'elle ne cause un bug en production — non pas en reviewant chaque ligne, mais parce que vous compreniez suffisamment le changement pour repérer l'anomalie.\n\nLa question à porter vers l'avant : "Est-ce que l'IA a tout le contexte dont elle a besoin pour résoudre cela correctement ?" Quand la réponse est "probablement pas", vous allez obtenir une mauvaise réponse. La solution n'est pas de corriger les mauvaises réponses après coup — c'est de fournir un meilleur contexte en amont. Cette réalisation est le point d'entrée du niveau 3.`,
+    },
     quiz: [
       {
         question: {
@@ -307,6 +351,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['CLAUDE.md', '.cursorrules', 'AGENTS.md', 'Tool schema design', 'Context window management', 'System prompt engineering'],
+    whyItMatters: {
+      en: `CLAUDE.md is arguably the single highest-ROI investment in AI-assisted development. A well-crafted rules file can prevent hundreds of correction cycles across your entire team, indefinitely. Unlike code, which only benefits the feature it implements, a good rule compounds every time the AI touches your codebase.\n\nThe deeper insight: context engineering shifts the problem from "how do I correct this AI?" to "why didn't the AI have what it needed?" This mindset change is subtle but profound. When the AI makes a mistake, the first question stops being "what's wrong with the model?" and becomes "what was missing from its context?" Almost always, it's the latter — and the fix is permanent.\n\nA well-engineered context also reveals something important: the AI isn't unintelligent, it's uninformed. Give it the right context and it suddenly performs like it deeply understands your codebase. This isn't magic — it's information architecture.`,
+      fr: `CLAUDE.md est sans doute l'investissement au ROI le plus élevé dans le développement assisté par IA. Un fichier de règles bien rédigé peut prévenir des centaines de cycles de correction sur toute votre équipe, indéfiniment. Contrairement au code, qui ne bénéficie qu'à la fonctionnalité qu'il implémente, une bonne règle se cumule à chaque fois que l'IA touche votre codebase.\n\nL'insight plus profond : le context engineering déplace le problème de "comment corriger cette IA ?" à "pourquoi l'IA n'avait pas ce dont elle avait besoin ?" Ce changement de mentalité est subtil mais profond. Quand l'IA se trompe, la première question cesse d'être "qu'est-ce qui ne va pas avec le modèle ?" pour devenir "qu'est-ce qui manquait dans son contexte ?" Presque toujours, c'est la seconde — et le correctif est permanent.\n\nUn contexte bien ingénié révèle également quelque chose d'important : l'IA n'est pas inintelligente, elle est désinformée. Donnez-lui le bon contexte et elle performe soudainement comme si elle comprenait profondément votre codebase. Ce n'est pas de la magie — c'est de l'architecture de l'information.`,
+    },
+    commonMistakes: {
+      en: [
+        "Writing rules that are too generic ('always write clean code', 'follow best practices'). The AI already knows general best practices. Rules that change behavior are specific and concrete: 'Use Zod for all input validation. Never use manual type checking or custom validators.'",
+        "Forgetting to explain WHY. A rule without context is just a command. 'Never import lodash — we use native array methods for bundle size.' gives the AI enough to reason about edge cases. 'Never import lodash' doesn't.",
+        "Not testing rules after writing them. Write the rule, then immediately ask the AI to do something that would have triggered the old mistake. If it still fails, the rule isn't specific enough.",
+        "Over-filling CLAUDE.md past 80-100 lines. Beyond that, the model's attention starts to diffuse. Rules compete with each other for relevance. If you need more, use a docs/ folder for extended documentation and reference it from CLAUDE.md.",
+        "Updating CLAUDE.md reactively only when things break, rather than proactively encoding what you know the AI needs before it fails.",
+        "Mixing architectural decisions with coding conventions. Keep CLAUDE.md focused on behaviors — what to do and what to avoid. Architecture documentation belongs in docs/architecture.md.",
+      ],
+      fr: [
+        "Écrire des règles trop génériques ('toujours écrire du code propre', 'suivre les bonnes pratiques'). L'IA connaît déjà les bonnes pratiques générales. Les règles qui changent le comportement sont spécifiques et concrètes : 'Utiliser Zod pour toute validation d'entrée. Ne jamais utiliser de vérification de types manuelle.'",
+        "Oublier d'expliquer POURQUOI. Une règle sans contexte n'est qu'un ordre. 'Ne jamais importer lodash — nous utilisons des méthodes de tableau natives pour la taille du bundle.' donne à l'IA suffisamment pour raisonner sur les cas limites.",
+        "Ne pas tester les règles après les avoir écrites. Rédigez la règle, puis demandez immédiatement à l'IA de faire quelque chose qui aurait déclenché l'ancienne erreur. Si elle échoue encore, la règle n'est pas assez spécifique.",
+        "Remplir CLAUDE.md au-delà de 80-100 lignes. Au-delà, l'attention du modèle commence à se diffuser. Les règles entrent en compétition pour leur pertinence.",
+        "Mettre à jour CLAUDE.md de façon réactive seulement quand les choses cassent, plutôt qu'encoder proactivement ce que vous savez que l'IA a besoin avant qu'elle échoue.",
+        "Mélanger les décisions architecturales avec les conventions de code. Gardez CLAUDE.md focalisé sur les comportements. La documentation d'architecture appartient à docs/architecture.md.",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "Start with your most painful repeated correction — what do you re-explain to the AI every session? That's your first CLAUDE.md entry. One precise, tested rule is worth more than ten vague ones.",
+        "Include a 'Stack' section at the top: exact framework versions, database, key libraries. The AI will infer from context but explicit beats implicit every time.",
+        "Write rules in the second person, present tense: 'You are working in a Next.js 14 App Router project. Always use Server Components by default unless client-side state is required.' This reads naturally in the AI's context.",
+        "Add code examples alongside rules. 'Use this pattern:' followed by a snippet is more reliable than a text description alone. The AI learns from examples better than from instructions.",
+        "Test every new rule before committing it: ask the AI to implement something that would have triggered the old mistake. If it doesn't, refine the rule. If it does prevent the mistake, it earns its place.",
+        "Schedule a monthly CLAUDE.md audit: remove rules for deprecated patterns, consolidate overlapping rules, and verify every rule is still relevant. Stale rules create noise.",
+      ],
+      fr: [
+        "Commencez par votre correction répétée la plus douloureuse — qu'est-ce que vous réexpliquez à l'IA à chaque session ? C'est votre première entrée CLAUDE.md. Une règle précise et testée vaut mieux que dix règles vagues.",
+        "Incluez une section 'Stack' en haut : versions exactes du framework, base de données, bibliothèques clés. L'IA inférera du contexte mais l'explicite bat l'implicite à chaque fois.",
+        "Rédigez les règles à la deuxième personne, au présent : 'Vous travaillez dans un projet Next.js 14 App Router. Utilisez toujours les Server Components par défaut sauf si l'état côté client est nécessaire.'",
+        "Ajoutez des exemples de code à côté des règles. 'Utilisez ce pattern :' suivi d'un snippet est plus fiable qu'une description textuelle seule. L'IA apprend mieux des exemples que des instructions.",
+        "Testez chaque nouvelle règle avant de la valider : demandez à l'IA d'implémenter quelque chose qui aurait déclenché l'ancienne erreur. Si la règle la prévient, elle mérite sa place.",
+        "Planifiez un audit mensuel de CLAUDE.md : supprimez les règles pour les patterns dépréciés, consolidez les règles qui se chevauchent, vérifiez que chaque règle est encore pertinente.",
+      ],
+    },
+    goingDeeper: {
+      en: `The test: start a fresh session in your repo with no additional context — just your CLAUDE.md. Ask the AI to implement a feature that would typically trigger your most common corrections. If it gets it right on the first attempt without any clarification from you, your context engineering is working.\n\nThe harder question: are you fixing the AI's output, or are you fixing your context? Both produce the same immediate result, but only one compounds. Every correction that doesn't become a rule is time you'll spend again next session.`,
+      fr: `Le test : commencez une nouvelle session dans votre dépôt sans contexte supplémentaire — juste votre CLAUDE.md. Demandez à l'IA d'implémenter une fonctionnalité qui déclencherait normalement vos corrections les plus courantes. Si elle réussit du premier coup sans clarification de votre part, votre context engineering fonctionne.\n\nLa question plus difficile : est-ce que vous corrigez l'output de l'IA, ou est-ce que vous corrigez votre contexte ? Les deux produisent le même résultat immédiat, mais un seul se cumule. Chaque correction qui ne devient pas une règle est du temps que vous passerez à nouveau à la prochaine session.`,
+    },
     quiz: [
       {
         question: {
@@ -453,6 +541,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['Plan-Delegate-Assess-Codify loop', 'Living rules files', 'Maintained docs/ folder', 'Stateless LLM mitigation strategies'],
+    whyItMatters: {
+      en: `Compounding engineering solves the most frustrating problem in AI-assisted development: the stateless session. Every time you start a new AI session, the model starts with zero memory of your previous work. Without an active compounding practice, you spend a significant portion of every session re-teaching the AI your project's conventions. With it, every session picks up where the last left off.\n\nThe mathematics apply literally. If a repeated correction takes 3 minutes and you encounter it twice a week, that's roughly 5 hours per year — per mistake. A rule that takes 5 minutes to codify eliminates that cost permanently, across every developer who works in that repo, for the lifetime of the project. The ROI compounds over time and scales with team size.\n\nMore subtly, the CODIFY discipline changes how you think about AI mistakes. They stop being frustrations and start being signals. Every repeated error is the system telling you: this is a gap in your documented knowledge. It's information, not failure.`,
+      fr: `Le compounding engineering résout le problème le plus frustrant du développement assisté par IA : la session sans état. À chaque nouvelle session IA, le modèle repart de zéro sans mémoire de votre travail précédent. Sans une pratique active de compounding, vous passez une partie significative de chaque session à réenseigner à l'IA les conventions de votre projet. Avec elle, chaque session reprend là où la dernière s'est arrêtée.\n\nLes mathématiques s'appliquent littéralement. Si une correction répétée prend 3 minutes et que vous la rencontrez deux fois par semaine, c'est environ 5 heures par an — par erreur. Une règle qui prend 5 minutes à codifier élimine ce coût de façon permanente, pour tous les développeurs qui travaillent dans ce dépôt, pour la durée de vie du projet.\n\nPlus subtilement, la discipline CODIFIER change la façon dont vous percevez les erreurs de l'IA. Elles cessent d'être des frustrations pour devenir des signaux. Chaque erreur répétée est le système qui vous dit : voici un manque dans votre documentation. C'est de l'information, pas un échec.`,
+    },
+    commonMistakes: {
+      en: [
+        "Fixing AI output without completing the CODIFY step. This is the most common failure mode. The mistake gets fixed, the session continues, and the same mistake reappears next session. The correction has zero persistence.",
+        "Writing rules that are too broad to be useful. 'Be more careful with TypeScript' doesn't change behavior. 'Every function parameter must have an explicit type annotation — never use implicit any' does.",
+        "Codifying in the moment without verification. Write the rule, test it immediately. If it doesn't prevent the mistake, refine it before committing. A rule that doesn't work is worse than no rule.",
+        "Letting CLAUDE.md become a graveyard of outdated rules. Rules about libraries you no longer use, patterns you've abandoned, decisions that have been reversed. Stale rules create confusion and degrade output quality.",
+        "Codifying every mistake instead of only recurring ones. One-off mistakes don't warrant rules. The threshold: has this happened more than twice? Will it likely happen again?",
+        "Skipping the ASSESS step before CODIFY. If you don't understand why the mistake happened, the rule you write will address the symptom rather than the cause.",
+      ],
+      fr: [
+        "Corriger l'output de l'IA sans compléter l'étape CODIFIER. C'est le mode d'échec le plus courant. L'erreur est corrigée, la session continue, et la même erreur réapparaît à la prochaine session. La correction n'a aucune persistance.",
+        "Écrire des règles trop larges pour être utiles. 'Soyez plus prudent avec TypeScript' ne change pas le comportement. 'Chaque paramètre de fonction doit avoir une annotation de type explicite — ne jamais utiliser implicit any' oui.",
+        "Codifier dans le moment sans vérification. Rédigez la règle, testez-la immédiatement. Si elle ne prévient pas l'erreur, affinez-la avant de la valider. Une règle qui ne fonctionne pas est pire que pas de règle.",
+        "Laisser CLAUDE.md devenir un cimetière de règles obsolètes. Règles pour des bibliothèques que vous n'utilisez plus, des patterns que vous avez abandonnés, des décisions qui ont été inversées. Les règles obsolètes créent de la confusion.",
+        "Codifier chaque erreur au lieu des erreurs récurrentes seulement. Les erreurs ponctuelles ne justifient pas de règles. Le seuil : est-ce arrivé plus de deux fois ? Est-ce susceptible de se reproduire ?",
+        "Sauter l'étape ÉVALUER avant CODIFIER. Si vous ne comprenez pas pourquoi l'erreur s'est produite, la règle que vous écrivez adressera le symptôme plutôt que la cause.",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "After every AI correction, ask: 'What single sentence would have prevented this?' Write it down even if you don't add it to CLAUDE.md yet. Review at the end of the week and add the ones that recurred.",
+        "Keep a docs/patterns/ folder with canonical code examples. Reference these from CLAUDE.md: 'See docs/patterns/api-response.ts for the standard format.' The example is more reliable than any description.",
+        "The CODIFY step should be fast. If capturing a rule takes more than 5 minutes, you're over-engineering it. A rough rule that gets refined is better than a perfect rule that never gets written.",
+        "Schedule a monthly CLAUDE.md audit: remove rules for deprecated patterns, consolidate overlapping rules. A lean, current rules file performs better than a comprehensive, stale one.",
+        "Track corrections in a running log. Patterns become obvious after a few weeks. You'll start to see which categories of mistakes recur most — those are your highest-value rules.",
+        "When you add a rule, also add the date. This helps during audits: rules older than 6 months with no recent relevance are candidates for removal.",
+      ],
+      fr: [
+        "Après chaque correction de l'IA, demandez-vous : 'Quelle phrase unique aurait empêché cela ?' Notez-la même si vous ne l'ajoutez pas encore à CLAUDE.md. Reviewez en fin de semaine et ajoutez celles qui ont recidivé.",
+        "Maintenez un dossier docs/patterns/ avec des exemples de code canoniques. Référencez-les depuis CLAUDE.md : 'Voir docs/patterns/api-response.ts pour le format standard.' L'exemple est plus fiable que n'importe quelle description.",
+        "L'étape CODIFIER doit être rapide. Si capturer une règle prend plus de 5 minutes, vous sur-ingénieriez. Une règle approximative qui sera affinée est meilleure qu'une règle parfaite qui n'est jamais écrite.",
+        "Planifiez un audit mensuel de CLAUDE.md : supprimez les règles pour les patterns dépréciés, consolidez les règles qui se chevauchent. Un fichier lean et actuel performe mieux qu'un fichier exhaustif et périmé.",
+        "Suivez les corrections dans un journal continu. Les patterns deviennent évidents après quelques semaines. Vous commencerez à voir quelles catégories d'erreurs récidivent le plus — ce sont vos règles à plus haute valeur.",
+        "Quand vous ajoutez une règle, ajoutez aussi la date. Cela aide lors des audits : les règles de plus de 6 mois sans pertinence récente sont candidates à la suppression.",
+      ],
+    },
+    goingDeeper: {
+      en: `The signal that you've genuinely mastered Level 4: you stop being surprised by the same mistake twice. Not because you've memorized the AI's failure modes, but because your system captures them automatically.\n\nThe deeper test: could a new team member join your project and, using only your CLAUDE.md and docs/, produce output that matches your team's standards on their first AI session? If not, there are gaps in your documented knowledge worth filling. The goal is a self-documenting AI environment — one that onboards both humans and AI models alike.`,
+      fr: `Le signal que vous avez vraiment maîtrisé le niveau 4 : vous cessez d'être surpris par la même erreur deux fois. Non pas parce que vous avez mémorisé les modes d'échec de l'IA, mais parce que votre système les capture automatiquement.\n\nLe test plus profond : un nouveau membre de l'équipe pourrait-il rejoindre votre projet et, en utilisant uniquement votre CLAUDE.md et docs/, produire un output qui correspond aux standards de votre équipe dès sa première session IA ? Si non, il y a des lacunes dans votre documentation qui méritent d'être comblées. L'objectif est un environnement IA qui s'auto-documente — qui intègre à la fois les humains et les modèles IA.`,
+    },
     quiz: [
       {
         question: {
@@ -599,6 +731,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['MCP servers', 'Claude Code Skills', 'Subagents', 'Internal skills marketplace', 'CLI tools (e.g. agent-browser)', 'Model Context Protocol specification'],
+    whyItMatters: {
+      en: `Before Level 5, the AI is a powerful thinking partner — it can reason, write, and review, but it can only work with information you provide it. MCP changes this fundamentally: the AI can now act in the real world. It can query your production database, navigate a browser, search your codebase, create tickets, trigger CI jobs, and read from external APIs — without you copying and pasting data between tools.\n\nThe practical impact is a collapse of the "context-switching tax." Previously, every interaction with an external system required you to gather the data, bring it to the AI, process the response, then take the AI's output back to the tool. With MCP, the AI traverses this loop itself. The cognitive burden on you drops significantly.\n\nSkills extend this further: they transform institutional knowledge from something that lives in people's heads into versioned, shareable infrastructure. A Skill that took one engineer a day to build can save every team member hours every week, indefinitely. The economics of knowledge codification apply at full force here.`,
+      fr: `Avant le niveau 5, l'IA est un puissant partenaire de réflexion — elle peut raisonner, écrire et reviewer, mais elle ne peut travailler qu'avec les informations que vous lui fournissez. MCP change cela fondamentalement : l'IA peut maintenant agir dans le monde réel. Elle peut interroger votre base de données de production, naviguer dans un navigateur, créer des tickets, déclencher des jobs CI, et lire depuis des APIs externes — sans que vous copiez-colliez des données entre des outils.\n\nL'impact pratique est l'effondrement de la "taxe de changement de contexte". Auparavant, chaque interaction avec un système externe nécessitait que vous rassembliez les données, les apportiez à l'IA, traitiez la réponse, puis rapportiez l'output de l'IA à l'outil. Avec MCP, l'IA traverse cette boucle elle-même.\n\nLes Skills étendent cela encore plus loin : elles transforment la connaissance institutionnelle de quelque chose qui vit dans les têtes des gens en infrastructure versionnée et partageable. Une Skill qui a pris un jour à un ingénieur à construire peut faire gagner à chaque membre de l'équipe des heures chaque semaine, indéfiniment.`,
+    },
+    commonMistakes: {
+      en: [
+        "Installing MCPs with overly broad permissions. An MCP that can read and write your entire filesystem is a significant security surface. Restrict each MCP to the minimum scope it needs to function — read-only where possible, path-scoped where not.",
+        "Giving the AI too many tools at once. Counter-intuitively, more tools can make the AI worse. When a model has 15+ tools available, it makes more tool selection errors than with 5. Expose only the tools relevant to the current task.",
+        "Building monolithic Skills that try to do too much. A Skill that 'handles the full PR lifecycle' is brittle and hard to debug when it fails. Three smaller Skills (create PR, review PR, merge PR) compose better and fail more gracefully.",
+        "Not versioning Skills. An unversioned Skill is technical debt. When it breaks or silently changes behavior, you have no history and no rollback. Treat Skills like code: PRs, reviews, version tags.",
+        "Skipping edge-case testing before sharing a Skill with your team. A Skill that fails silently on 10% of inputs is worse than no Skill at all — it produces wrong results without any indication that something went wrong.",
+        "Using MCP for simple lookups that direct file reads would handle. The overhead of an MCP call isn't worth it for operations that take milliseconds natively. Save MCP for operations that genuinely require crossing a system boundary.",
+      ],
+      fr: [
+        "Installer des MCPs avec des permissions trop larges. Un MCP qui peut lire et écrire tout votre système de fichiers est une surface de sécurité significative. Restreignez chaque MCP à la portée minimale dont il a besoin — lecture seule quand possible, limité à un chemin sinon.",
+        "Donner à l'IA trop d'outils à la fois. De façon contre-intuitive, plus d'outils peuvent rendre l'IA moins bonne. Quand un modèle a 15+ outils disponibles, il fait plus d'erreurs de sélection d'outils qu'avec 5.",
+        "Construire des Skills monolithiques qui essaient de tout faire. Une Skill qui 'gère tout le cycle de vie des PRs' est fragile et difficile à déboguer. Trois Skills plus petites composent mieux et échouent plus gracieusement.",
+        "Ne pas versionner les Skills. Une Skill non versionnée est de la dette technique. Quand elle casse ou change silencieusement de comportement, vous n'avez pas d'historique ni de rollback. Traitez les Skills comme du code.",
+        "Sauter les tests de cas limites avant de partager une Skill avec votre équipe. Une Skill qui échoue silencieusement sur 10% des entrées est pire que pas de Skill — elle produit des résultats incorrects sans aucune indication.",
+        "Utiliser MCP pour des recherches simples qu'une lecture de fichier directe suffirait à gérer. La surcharge d'un appel MCP n'en vaut pas la peine pour des opérations qui prennent des millisecondes nativement.",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "Start with two MCPs: filesystem access and a search tool (web or internal). These have immediate, universal ROI and are low-risk. Build familiarity with MCP patterns before adding more.",
+        "When building a Skill, write the description first. If you can't describe it in one sentence without using 'and,' it's doing too much. Split it into two Skills with clear boundaries.",
+        "Test each Skill against edge cases before sharing with your team: empty inputs, malformed data, missing files, API failures. A Skill is only trustworthy when its failure modes are understood.",
+        "Document each Skill's preconditions, inputs, outputs, and failure modes as if it were an API endpoint. This documentation is what makes the Skill trustworthy enough to invoke unsupervised.",
+        "For database MCPs: start in read-only mode. Verify that the read behavior is exactly what you expect before enabling write access. Writes through MCP bypass the application layer — there's no undo.",
+        "Maintain a team Skills library with a clear naming convention and ownership model. A Skill nobody knows about is dead code. A Skill with no owner is a liability.",
+      ],
+      fr: [
+        "Commencez par deux MCPs : l'accès au système de fichiers et un outil de recherche (web ou interne). Ces MCPs ont un ROI immédiat et universel, et sont à faible risque. Construisez une familiarité avec les patterns MCP avant d'en ajouter plus.",
+        "Quand vous construisez une Skill, rédigez d'abord la description. Si vous ne pouvez pas la décrire en une phrase sans utiliser 'et', elle fait trop de choses. Divisez-la en deux Skills avec des limites claires.",
+        "Testez chaque Skill contre les cas limites avant de la partager avec votre équipe : entrées vides, données malformées, fichiers manquants, échecs d'API. Une Skill n'est fiable que lorsque ses modes d'échec sont compris.",
+        "Documentez les préconditions, entrées, sorties et modes d'échec de chaque Skill comme s'il s'agissait d'un endpoint API. Cette documentation est ce qui rend la Skill suffisamment fiable pour être invoquée sans supervision.",
+        "Pour les MCPs de base de données : commencez en mode lecture seule. Vérifiez que le comportement de lecture correspond exactement à ce que vous attendez avant d'activer l'accès en écriture.",
+        "Maintenez une bibliothèque de Skills d'équipe avec une convention de nommage claire et un modèle de propriété. Une Skill que personne ne connaît est du code mort. Une Skill sans propriétaire est une responsabilité.",
+      ],
+    },
+    goingDeeper: {
+      en: `The test for Level 5 mastery: can you dispatch a task to the AI and have it complete the full loop — gather context from external systems, reason about it, take action, and report back — without you manually bridging any gaps?\n\nThe deeper question to hold: what are the highest-friction, highest-repetition workflows in your team that still require human mediation between tools? Those are your best candidates for MCPs and Skills. The goal isn't to automate everything — it's to eliminate the mediation overhead on the tasks where that overhead costs the most. Start there.`,
+      fr: `Le test pour la maîtrise du niveau 5 : pouvez-vous dispatcher une tâche à l'IA et la voir compléter la boucle complète — recueillir le contexte depuis des systèmes externes, raisonner dessus, agir et rapporter — sans que vous ayez à combler manuellement des lacunes ?\n\nLa question plus profonde à garder : quels sont les workflows les plus fastidieux et les plus répétitifs dans votre équipe qui nécessitent encore une médiation humaine entre les outils ? Ce sont vos meilleurs candidats pour les MCPs et les Skills. L'objectif n'est pas d'automatiser tout — c'est d'éliminer la surcharge de médiation sur les tâches où cette surcharge coûte le plus. Commencez là.`,
+    },
     quiz: [
       {
         question: {
@@ -745,6 +921,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['Backpressure', 'Pre-commit hooks', 'CI integration', 'Security boundaries', 'Self-validating agent loops', 'Chrome DevTools integration', 'Test harnesses'],
+    whyItMatters: {
+      en: `The harness is what separates AI assistance from AI autonomy. Without a harness, every AI-generated change requires human verification — you're still doing the cognitive work of reviewing every line, just faster. With a harness, the system verifies itself. You review the summary, not the implementation.\n\nThe deeper principle: constraints beat instructions. When you tell an agent "do A, then B, then C," you're relying on the agent's ability to track sequential state, which it does imperfectly. When you tell an agent "this test suite must pass and there must be no type errors," you've given it a verifiable success criterion it can check itself, repeatedly, without your involvement. The agent becomes self-correcting.\n\nThis is also the level that makes AI output trustworthy at scale. A harness that catches every type violation, failing test, and security boundary violation can be trusted. A review that relies on a human reading every line cannot scale beyond what one human can process per day.`,
+      fr: `Le harness est ce qui sépare l'assistance IA de l'autonomie IA. Sans harness, chaque changement généré par l'IA nécessite une vérification humaine — vous faites toujours le travail cognitif de reviewer chaque ligne, juste plus vite. Avec un harness, le système se vérifie lui-même.\n\nLe principe plus profond : les contraintes battent les instructions. Quand vous dites à un agent "fais A, puis B, puis C", vous comptez sur sa capacité à suivre un état séquentiel, ce qu'il fait imparfaitement. Quand vous lui dites "cette suite de tests doit passer et il ne doit pas y avoir d'erreurs de types", vous lui avez donné un critère de succès vérifiable qu'il peut vérifier lui-même, à plusieurs reprises, sans votre intervention. L'agent devient auto-correctif.\n\nC'est aussi le niveau qui rend l'output IA fiable à l'échelle. Un harness qui capture chaque violation de type, test échoué et violation de limite de sécurité peut être approuvé. Une review qui repose sur un humain lisant chaque ligne ne peut pas dépasser ce qu'un humain peut traiter par jour.`,
+    },
+    commonMistakes: {
+      en: [
+        "Building tests reactively — only after the AI breaks something. Reactive backpressure catches yesterday's mistakes. Proactive backpressure — tests written before AI implementation — defines success criteria the agent can verify in real time.",
+        "Using constraints the agent can't verify. 'Write maintainable code' is not a verifiable constraint. 'Cyclomatic complexity must be below 10 per function, enforced by eslint-plugin-complexity' is. Design constraints the agent can check mechanically.",
+        "Running a subset of the test suite on AI-generated changes to save time. The whole point of the harness is that it's automatic and complete. A selective harness creates blind spots that precisely match your AI's failure modes.",
+        "Confusing 'the AI believes it's correct' with 'the harness confirms it's correct.' The AI will tell you confidently that the code is correct. The harness tells you the truth. Always run the harness — it takes seconds and is never wrong.",
+        "Not treating type checking as a first-class backpressure layer. `tsc --noEmit` is free, fast, and catches an enormous class of AI mistakes — the kind that look plausible but violate your data contracts.",
+        "Designing error messages that are too verbose for the AI to parse. When the harness fires, the AI needs to understand what failed and why. A 400-line stack trace is harder to act on than 'Error: parameter userId expects string, received undefined.'",
+      ],
+      fr: [
+        "Construire des tests de façon réactive — seulement après que l'IA a cassé quelque chose. La backpressure réactive capture les erreurs d'hier. La backpressure proactive — des tests écrits avant l'implémentation IA — définit des critères de succès que l'agent peut vérifier en temps réel.",
+        "Utiliser des contraintes que l'agent ne peut pas vérifier. 'Écrire du code maintenable' n'est pas une contrainte vérifiable. 'La complexité cyclomatique doit être inférieure à 10 par fonction, enforced par eslint-plugin-complexity' en est une.",
+        "Exécuter un sous-ensemble de la suite de tests sur les changements IA pour économiser du temps. L'intérêt du harness est qu'il est automatique et complet. Un harness sélectif crée exactement les angles morts qui correspondent aux modes d'échec de votre IA.",
+        "Confondre 'l'IA pense que c'est correct' avec 'le harness confirme que c'est correct.' L'IA vous dira avec confiance que le code est correct. Le harness vous dit la vérité.",
+        "Ne pas traiter la vérification de types comme une couche de backpressure de première classe. `tsc --noEmit` est gratuit, rapide, et capture une énorme classe d'erreurs IA — le genre qui semble plausible mais viole vos contrats de données.",
+        "Concevoir des messages d'erreur trop verbeux pour que l'IA les analyse. Quand le harness se déclenche, l'IA doit comprendre ce qui a échoué et pourquoi. Un stack trace de 400 lignes est plus difficile à traiter que 'Error: paramètre userId attend string, reçu undefined.'",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "Write tests before asking the AI to implement. Describe the expected behavior in test form, then ask the AI to make the tests pass. This inverts the usual workflow and produces significantly better results — the AI has a mechanical success criterion.",
+        "Start with the minimum viable harness: `tsc --noEmit` + ESLint in a pre-commit hook. This is 30 minutes of setup and eliminates the most common class of AI mistakes immediately.",
+        "When an AI change breaks the harness, feed the error back to the AI directly: 'This change failed the harness with this error: [paste]. Fix it.' Don't fix it yourself — closing the loop teaches the AI what constraints exist.",
+        "Monitor what your harness catches over time. If type errors dominate, add stricter TypeScript rules. If a particular lint rule fires constantly, that rule belongs in CLAUDE.md. Your harness data is a signal about your AI's failure modes.",
+        "Design your harness to fail fast with clear, actionable error messages. The agent needs to understand what went wrong and why in under 5 seconds of reading. Terse, precise errors are worth investing in.",
+        "Add security-specific backpressure for the attack classes your domain is most vulnerable to: dependency audits for supply chain risk, static analysis for injection vulnerabilities, secret detection for credential leaks.",
+      ],
+      fr: [
+        "Rédigez les tests avant de demander à l'IA d'implémenter. Décrivez le comportement attendu sous forme de tests, puis demandez à l'IA de les faire passer. Cela inverse le workflow habituel et produit des résultats significativement meilleurs — l'IA a un critère de succès mécanique.",
+        "Commencez par le harness minimum viable : `tsc --noEmit` + ESLint dans un hook pre-commit. C'est 30 minutes de configuration et élimine immédiatement la classe d'erreurs IA la plus courante.",
+        "Quand un changement IA casse le harness, renvoyez l'erreur directement à l'IA : 'Ce changement a échoué le harness avec cette erreur : [coller]. Corrige-le.' Ne le corrigez pas vous-même — fermer la boucle enseigne à l'IA quelles contraintes existent.",
+        "Surveillez ce que votre harness capture au fil du temps. Si les erreurs de types dominent, ajoutez des règles TypeScript plus strictes. Si une règle de lint se déclenche constamment, cette règle appartient à CLAUDE.md.",
+        "Concevez votre harness pour échouer rapidement avec des messages d'erreur clairs et actionnables. L'agent doit comprendre ce qui s'est mal passé et pourquoi en moins de 5 secondes de lecture.",
+        "Ajoutez une backpressure spécifique à la sécurité pour les classes d'attaques auxquelles votre domaine est le plus vulnérable : audits de dépendances, analyse statique pour les vulnérabilités d'injection, détection de secrets.",
+      ],
+    },
+    goingDeeper: {
+      en: `The signal: you can merge an AI-generated PR without reading every line of implementation code, because your harness would catch anything that matters. If you're not there yet, ask: what failure mode am I still manually checking for? That failure mode is the next thing to add to your harness.\n\nThe deeper insight: the harness is not just a quality tool — it's a communication protocol between you and the AI. Every constraint you add tells the AI what "correct" means for your codebase. An agent without a harness is working blind. An agent with a mature harness has a shared, mechanical definition of success that it can verify without your involvement on every iteration.`,
+      fr: `Le signal : vous pouvez merger une PR générée par l'IA sans lire chaque ligne de code d'implémentation, parce que votre harness capturerait tout ce qui compte. Si vous n'y êtes pas encore, demandez-vous : quel mode d'échec est-ce que je vérifie encore manuellement ? Ce mode d'échec est la prochaine chose à ajouter à votre harness.\n\nL'insight plus profond : le harness n'est pas seulement un outil de qualité — c'est un protocole de communication entre vous et l'IA. Chaque contrainte que vous ajoutez dit à l'IA ce que "correct" signifie pour votre codebase. Un agent sans harness travaille à l'aveugle. Un agent avec un harness mature a une définition mécanique partagée du succès qu'il peut vérifier sans votre participation à chaque itération.`,
+    },
     quiz: [
       {
         question: {
@@ -891,6 +1111,50 @@ export const levels: Level[] = [
       },
     },
     tools: ['Ralph Loop', 'Dispatch', 'Ramp Inspect', 'Multi-model orchestration', 'Implementer/reviewer separation', 'Isolated agent contexts', 'Async task queues'],
+    whyItMatters: {
+      en: `Background agents break the fundamental constraint of AI-assisted development: that output is bounded by your time at the keyboard. With background agents, work continues while you're in meetings, sleeping, or focused elsewhere. The potential throughput multiplier — multiple agents working in parallel overnight — is not a future promise. It's available today, for teams with solid Levels 3-6 foundations.\n\nThe subtler impact is on task granularity. When you can only do one thing at a time, you batch decisions and wait until you have 2 hours to implement a feature. Background agents allow you to dispatch small, precise tasks continuously — 'add tests for this edge case,' 'refactor this function to the new pattern,' 'update these three endpoint signatures to match the new type' — and have them completed by the time you return.\n\nThe honest caveat: background agents are a force multiplier on everything — including your mistakes. An agent running unsupervised with a vague spec and no backpressure produces bad output at scale. The same agent with a precise spec, solid CLAUDE.md, and a passing test suite produces reliable output autonomously. Level 7 is the payoff of Levels 3-6, not a shortcut past them.`,
+      fr: `Les agents en arrière-plan brisent la contrainte fondamentale du développement assisté par IA : que l'output est limité par votre temps au clavier. Avec des agents en arrière-plan, le travail continue pendant que vous êtes en réunion, que vous dormez ou que vous êtes concentré ailleurs. Le multiplicateur de throughput potentiel — plusieurs agents travaillant en parallèle la nuit — n'est pas une promesse future. C'est disponible aujourd'hui, pour les équipes avec des fondations solides aux niveaux 3-6.\n\nL'impact plus subtil concerne la granularité des tâches. Quand vous ne pouvez faire qu'une chose à la fois, vous regroupez les décisions et attendez d'avoir 2 heures pour implémenter une fonctionnalité. Les agents en arrière-plan vous permettent de dispatcher des tâches petites et précises en continu.\n\nLa mise en garde honnête : les agents en arrière-plan sont un multiplicateur de force sur tout — y compris vos erreurs. Un agent tournant sans supervision avec une spec vague et sans backpressure produit du mauvais output à l'échelle. Le niveau 7 est la récompense des niveaux 3-6, pas un raccourci pour les éviter.`,
+    },
+    commonMistakes: {
+      en: [
+        "Running background agents without Levels 3-6 in place. An unsupervised agent with no context engineering, no codified rules, and no backpressure will produce plausible-looking but subtly broken code — and you won't catch it until it's in production.",
+        "Writing vague task specifications. 'Improve the performance of the user service' is not a background-agent task. 'Add a Redis cache to the getUserById function with a 5-minute TTL, maintaining existing error handling behavior, all existing tests must pass' is.",
+        "Using the same model to implement and review its own work. A model reviewing its own output is biased toward approving it. This isn't a moral failing — it's structural. The reviewer has the same assumptions and blind spots as the implementer.",
+        "Not reviewing background agent output before merging. The point of background agents is to eliminate implementation time, not human review. Your review should focus on behavior and edge cases, not whether the code compiles.",
+        "Dispatching too many parallel tasks before establishing baseline reliability. Run one background agent to completion, understand its failure modes, then scale.",
+        "Assuming the agent will ask for clarification when it's confused. Background agents don't ask questions — they make choices. Ambiguity in the spec becomes ambiguous output. Every ambiguity in the spec must be resolved before dispatch.",
+      ],
+      fr: [
+        "Faire tourner des agents en arrière-plan sans les niveaux 3-6 en place. Un agent sans supervision sans context engineering, sans règles codifiées et sans backpressure produira du code plausible mais subtilement cassé — et vous ne le remarquerez pas avant qu'il soit en production.",
+        "Rédiger des spécifications de tâches vagues. 'Améliorer les performances du service utilisateur' n'est pas une tâche pour agent en arrière-plan. 'Ajouter un cache Redis à la fonction getUserById avec un TTL de 5 minutes, en maintenant le comportement de gestion des erreurs existant, tous les tests existants doivent passer' en est une.",
+        "Utiliser le même modèle pour implémenter et reviewer son propre travail. Un modèle qui reviewe son propre output est biaisé vers son approbation. Ce n'est pas un défaut moral — c'est structurel.",
+        "Ne pas reviewer l'output des agents en arrière-plan avant de merger. L'intérêt des agents en arrière-plan est d'éliminer le temps d'implémentation, pas la review humaine.",
+        "Dispatcher trop de tâches parallèles avant d'établir une fiabilité de base. Faites tourner un agent en arrière-plan jusqu'à complétion, comprenez ses modes d'échec, puis passez à l'échelle.",
+        "Supposer que l'agent demandera des clarifications quand il est confus. Les agents en arrière-plan ne posent pas de questions — ils font des choix. L'ambiguïté dans la spec devient de l'ambiguïté dans l'output.",
+      ],
+    },
+    practicalTips: {
+      en: [
+        "Write background agent task specs as if briefing a capable but context-free engineer. Everything they need must be in the spec. Assume they know nothing about your project beyond what you write.",
+        "Always specify the success criterion explicitly: 'All existing tests must pass. No new TypeScript errors. The function must handle the case where userId is undefined by returning null, not throwing.'",
+        "Use your highest-capability model for implementation. Use a different model — or a different Claude instance with a review-specific prompt — for validation. The reviewer should have no access to the implementer's reasoning.",
+        "Review the diff, not just the agent's description. Agents will confidently describe what they did. The diff tells you what they actually did. These are not always the same — verify both.",
+        "Start with low-risk tasks: adding tests to existing functions, updating documentation, fixing lint errors. Build confidence in your background agent setup before dispatching architecture-level changes.",
+        "Keep a dispatch log: a running record of what you sent to background agents and what came back. After a few weeks, patterns emerge — which task types complete reliably, which need more spec precision, which models perform best for which categories.",
+      ],
+      fr: [
+        "Rédigez les specs de tâches pour agents en arrière-plan comme si vous brietiez un ingénieur compétent mais sans contexte. Tout ce dont ils ont besoin doit être dans la spec. Supposez qu'ils ne savent rien de votre projet au-delà de ce que vous écrivez.",
+        "Spécifiez toujours le critère de succès explicitement : 'Tous les tests existants doivent passer. Pas de nouvelles erreurs TypeScript. La fonction doit gérer le cas où userId est undefined en retournant null, pas en levant une exception.'",
+        "Utilisez votre modèle à plus haute capacité pour l'implémentation. Utilisez un modèle différent — ou une instance Claude différente avec un prompt spécifique à la review — pour la validation.",
+        "Reviewez le diff, pas seulement la description de l'agent. Les agents décriront avec confiance ce qu'ils ont fait. Le diff vous dit ce qu'ils ont réellement fait. Ces deux choses ne sont pas toujours identiques.",
+        "Commencez par des tâches à faible risque : ajouter des tests à des fonctions existantes, mettre à jour la documentation, corriger des erreurs de lint. Construisez la confiance dans votre configuration avant de dispatcher des changements au niveau de l'architecture.",
+        "Maintenez un journal de dispatch : un enregistrement de ce que vous avez envoyé aux agents et de ce qui est revenu. Après quelques semaines, des patterns émergent — quels types de tâches se complètent de façon fiable, lesquels nécessitent plus de précision de spec.",
+      ],
+    },
+    goingDeeper: {
+      en: `The question to hold before dispatching any background task: "If this agent runs overnight and I look at the result tomorrow morning, will I know unambiguously whether it succeeded?" If not, the spec needs more work. The definition of done must be as mechanical as a test assertion.\n\nThe deeper practice: over time, your dispatch log becomes institutional knowledge about how to use your AI team effectively. Which task types are reliable? Which need more precision? Which failure modes are predictable? This knowledge is what separates teams that extract genuine leverage from background agents from teams that get occasional useful output with unpredictable reliability.`,
+      fr: `La question à tenir avant de dispatcher toute tâche en arrière-plan : "Si cet agent tourne la nuit et que je regarde le résultat demain matin, saurai-je sans ambiguïté s'il a réussi ?" Si non, la spec nécessite plus de travail. La définition du "done" doit être aussi mécanique qu'une assertion de test.\n\nLa pratique plus profonde : avec le temps, votre journal de dispatch devient une connaissance institutionnelle sur comment utiliser efficacement votre équipe IA. Quels types de tâches sont fiables ? Lesquels nécessitent plus de précision ? Quels modes d'échec sont prévisibles ? Cette connaissance est ce qui sépare les équipes qui extraient un vrai levier des agents en arrière-plan de celles qui obtiennent un output utile occasionnel avec une fiabilité imprévisible.`,
+    },
     quiz: [
       {
         question: {
@@ -1039,6 +1303,28 @@ export const levels: Level[] = [
       },
     },
     tools: ['Claude Code Agent Teams (experimental)', 'Peer-to-peer agent coordination protocols', 'Shared task queues', 'CI as arbiter', 'Multi-agent conflict resolution'],
+    whyItMatters: {
+      en: `Level 8 represents a qualitative shift in how AI-assisted work is organized. Every level below it involves a human dispatcher — you define tasks, you route work, you orchestrate. At Level 8, agents coordinate among themselves: they read a shared task queue, claim work, share findings, resolve conflicts, and hand off to each other without a human in the loop.\n\nThe value proposition, when it works, is massive: a team of specialized agents working concurrently on different aspects of a problem, finishing work that would take weeks in days. The Anthropic C compiler project — 16 agents building a production-grade compiler from scratch — and the Cursor codebase migration — hundreds of agents running for weeks to migrate from Solid.js to React — are the clearest demonstrations of what this level can produce.\n\nThe honest assessment for 2026: the tooling is experimental, the failure modes are poorly understood, and the teams doing this work are building the protocols as they go. For most daily engineering work, the overhead and instability currently exceed the benefits. The value of Level 8 right now is awareness — understanding where the technology is headed, what the unsolved problems are, and how to recognize when it becomes practical for your team.`,
+      fr: `Le niveau 8 représente un changement qualitatif dans la façon dont le travail assisté par IA est organisé. Chaque niveau en dessous implique un dispatcher humain — vous définissez les tâches, vous routez le travail, vous orchestrez. Au niveau 8, les agents se coordonnent entre eux : ils lisent une file de tâches partagée, revendiquent du travail, partagent des découvertes, résolvent des conflits et se transmettent le travail sans humain dans la boucle.\n\nLa proposition de valeur, quand elle fonctionne, est massive : une équipe d'agents spécialisés travaillant de façon concurrente sur différents aspects d'un problème, terminant en jours ce qui prendrait des semaines. Le projet de compilateur C d'Anthropic — 16 agents construisant un compilateur de production from scratch — et la migration de codebase de Cursor sont les démonstrations les plus claires de ce que ce niveau peut produire.\n\nL'évaluation honnête pour 2026 : les outils sont expérimentaux, les modes d'échec sont mal compris, et les équipes qui font ce travail construisent les protocoles au fur et à mesure. Pour la plupart des travaux d'ingénierie quotidiens, la surcharge et l'instabilité dépassent actuellement les bénéfices.`,
+    },
+    commonMistakes: {
+      en: [
+        "Attempting Level 8 without rock-solid Levels 3-7. Peer-to-peer coordination amplifies every weakness in your context engineering and harness. If agents produce inconsistent output at Level 7, they will actively conflict with each other at Level 8.",
+        "Assuming peer-to-peer coordination solves the orchestration problem. It trades one set of problems (central orchestrator bottleneck) for another (conflict resolution, inconsistent world views between agents). Neither is strictly better — they're different architectures with different failure modes.",
+        "Underestimating the coordination overhead. The Cursor migration required weeks of concurrent agents and produced custom tooling that doesn't yet generalize. Solving the coordination problem for one codebase doesn't automatically solve it for yours.",
+        "Confusing concurrent agents (Level 7: you dispatch multiple agents from one orchestration session) with peer-to-peer agents (Level 8: agents dispatch and route work to each other). These are architecturally very different.",
+      ],
+      fr: [
+        "Tenter le niveau 8 sans des niveaux 3-7 solides. La coordination pair-à-pair amplifie chaque faiblesse dans votre context engineering et votre harness. Si les agents produisent un output inconsistant au niveau 7, ils vont activement entrer en conflit au niveau 8.",
+        "Supposer que la coordination pair-à-pair résout le problème d'orchestration. Elle échange un ensemble de problèmes (goulot d'étranglement de l'orchestrateur central) contre un autre (résolution de conflits, visions du monde inconsistantes entre agents).",
+        "Sous-estimer la surcharge de coordination. La migration de Cursor a nécessité des semaines d'agents concurrents et a produit des outils personnalisés qui ne se généralisent pas encore. Résoudre le problème de coordination pour un codebase ne le résout pas automatiquement pour le vôtre.",
+        "Confondre les agents concurrents (niveau 7 : vous dispatchez plusieurs agents depuis une session d'orchestration) avec les agents pair-à-pair (niveau 8 : les agents se dispatchent et se routent le travail entre eux). Ce sont des architectures très différentes.",
+      ],
+    },
+    goingDeeper: {
+      en: `Watch for Claude Code's Agent Teams feature as it matures. The key unsolved problems are: conflict resolution (what happens when two agents make contradictory changes to the same file), shared world model (how do agents maintain a consistent understanding of current codebase state across parallel contexts), and failure recovery (what happens when one agent in a pipeline produces incorrect output that subsequent agents build on).\n\nThe insight to carry: the teams doing Level 8 work today are not doing it because it's efficient for daily work. They're building the infrastructure, protocols, and intuitions that will make it efficient in 12-24 months. Following their public writing and open-source work is how you stay ahead of the curve — so that when Level 8 becomes practical, you're not learning from scratch.`,
+      fr: `Suivez l'évolution de la fonctionnalité Agent Teams de Claude Code. Les problèmes non résolus clés sont : la résolution de conflits (que se passe-t-il quand deux agents font des modifications contradictoires sur le même fichier), le modèle mondial partagé (comment les agents maintiennent-ils une compréhension cohérente de l'état actuel du codebase à travers des contextes parallèles) et la récupération après échec.\n\nL'insight à porter : les équipes qui font du travail de niveau 8 aujourd'hui ne le font pas parce que c'est efficace pour le travail quotidien. Elles construisent l'infrastructure, les protocoles et les intuitions qui le rendront efficace dans 12-24 mois. Suivre leurs écrits publics et leur travail open-source est la façon de rester en avance — pour que quand le niveau 8 devient pratique, vous n'appreniez pas from scratch.`,
+    },
     quiz: [
       {
         question: {

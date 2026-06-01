@@ -37,6 +37,16 @@ export default function LessonView({ level, lang }: Props) {
         </ul>
       </section>
 
+      {/* Pourquoi ça change tout */}
+      {level.whyItMatters && (
+        <section>
+          <h3 className="text-sm font-semibold text-teal-600 uppercase tracking-wider mb-3">
+            {lang === 'fr' ? 'Pourquoi ça change tout' : 'Why It Matters'}
+          </h3>
+          <p className="text-gray-200 leading-relaxed whitespace-pre-line">{level.whyItMatters[lang]}</p>
+        </section>
+      )}
+
       {/* Le plafond (conditionnel) */}
       {level.ceiling && (
         <section className="border border-amber-600/30 bg-amber-600/5 rounded-xl p-4">
@@ -67,6 +77,50 @@ export default function LessonView({ level, lang }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Erreurs courantes */}
+      {level.commonMistakes && (
+        <section>
+          <h3 className="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">
+            {lang === 'fr' ? 'Erreurs courantes' : 'Common Mistakes'}
+          </h3>
+          <ul className="space-y-2">
+            {level.commonMistakes[lang].map((item, i) => (
+              <li key={i} className="flex gap-3 text-gray-300 text-sm">
+                <span className="text-amber-500 shrink-0 mt-0.5">✗</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Conseils pratiques */}
+      {level.practicalTips && (
+        <section>
+          <h3 className="text-sm font-semibold text-teal-600 uppercase tracking-wider mb-3">
+            {lang === 'fr' ? 'Conseils pratiques' : 'Practical Tips'}
+          </h3>
+          <ul className="space-y-2">
+            {level.practicalTips[lang].map((item, i) => (
+              <li key={i} className="flex gap-3 text-gray-300 text-sm">
+                <span className="text-teal-600 shrink-0 mt-0.5">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Aller plus loin */}
+      {level.goingDeeper && (
+        <section className="border border-slate-600 bg-slate-800/50 rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">
+            {lang === 'fr' ? 'Pour vraiment maîtriser ce niveau' : 'To Truly Master This Level'}
+          </h3>
+          <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-line">{level.goingDeeper[lang]}</p>
+        </section>
+      )}
 
       {/* Outils */}
       <section>

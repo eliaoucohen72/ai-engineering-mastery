@@ -63,6 +63,14 @@ export type Level = {
   example: LevelExample
   /** Liste de noms d'outils (non bilingue — noms propres) */
   tools: string[]
+  /** Pourquoi ce niveau change concrètement le quotidien */
+  whyItMatters?: BilingualString
+  /** Erreurs typiques des débutants à ce niveau */
+  commonMistakes?: BilingualStringArray
+  /** Conseils actionnables et patterns recommandés */
+  practicalTips?: BilingualStringArray
+  /** Ce qu'il faut vraiment maîtriser pour passer au niveau suivant */
+  goingDeeper?: BilingualString
   quiz: QuizQuestion[]
   /** null pour le niveau 8 (sensibilisation uniquement) */
   exercise: Exercise | null

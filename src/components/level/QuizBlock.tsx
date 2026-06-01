@@ -95,11 +95,17 @@ export default function QuizBlock({ questions, lang, onAllCorrect }: Props) {
 
             {state.showFeedback && (
               <div
-                className={clsx('rounded-lg p-3 text-sm', {
-                  'bg-green-600/10 border border-green-600/30 text-green-300': state.isCorrect,
-                  'bg-red-500/10 border border-red-500/30 text-red-300': !state.isCorrect,
+                className={clsx('rounded-lg p-3 text-sm border-l-2', {
+                  'bg-blue-950/60 border-l-blue-500 text-blue-100': state.isCorrect,
+                  'bg-red-500/10 border border-red-500/30 border-l-red-500 text-red-300': !state.isCorrect,
                 })}
               >
+                <span className={clsx('text-xs font-semibold uppercase tracking-wider block mb-1', {
+                  'text-blue-400': state.isCorrect,
+                  'text-red-400': !state.isCorrect,
+                })}>
+                  {lang === 'fr' ? 'Explication' : 'Explanation'}
+                </span>
                 <p>{q.explanation[lang]}</p>
                 {!state.isCorrect && (
                   <button
