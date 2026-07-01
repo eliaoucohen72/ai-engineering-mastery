@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useProgress } from '../contexts/ProgressContext'
-import { useLanguage } from '../contexts/LanguageContext'
+import { useProgress } from '../contexts/progress'
+import { useLanguage } from '../contexts/language'
 import { keyInsight } from '../content/keyInsight'
 import QuizBlock from '../components/level/QuizBlock'
 
@@ -13,7 +13,7 @@ export default function KeyInsightPage() {
   const navigate = useNavigate()
   const state = levelState(KEY_INSIGHT_ID)
 
-  const [reflectionDone, setReflectionDone] = useState(state.exerciseCompleted)
+  const [reflectionDone, setReflectionDone] = useState(state.status === 'completed')
   const isAlreadyCompleted = state.status === 'completed'
   const quizDone = state.quizAnswered
   const canComplete = quizDone && reflectionDone

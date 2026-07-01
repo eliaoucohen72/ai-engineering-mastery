@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { clsx } from 'clsx'
-import { useProgress } from '../../contexts/ProgressContext'
-import { useLanguage } from '../../contexts/LanguageContext'
+import { useProgress } from '../../contexts/progress'
+import { useLanguage } from '../../contexts/language'
 import { assessmentQuestions, computeStartLevel } from '../../content/assessment'
 
 type Phase = 'questions' | 'result'

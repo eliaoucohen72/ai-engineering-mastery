@@ -122,6 +122,23 @@ export default function LessonView({ level, lang }: Props) {
         </section>
       )}
 
+      {/* À retenir */}
+      {level.recap && (
+        <section className="border border-teal-600/30 bg-teal-600/5 rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-teal-400 uppercase tracking-wider mb-3">
+            {lang === 'fr' ? 'À retenir' : 'Key Takeaways'}
+          </h3>
+          <ul className="space-y-2">
+            {level.recap[lang].map((item, i) => (
+              <li key={i} className="flex gap-3 text-gray-200 text-sm">
+                <span className="text-teal-400 shrink-0 mt-0.5">★</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Outils */}
       <section>
         <h3 className="text-sm font-semibold text-teal-600 uppercase tracking-wider mb-3">

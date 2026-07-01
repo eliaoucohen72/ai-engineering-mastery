@@ -1,28 +1,28 @@
-import { useState } from 'react'
 import { useParams, Navigate, Link, useNavigate } from 'react-router-dom'
-import { useProgress } from '../contexts/ProgressContext'
-import { useLanguage } from '../contexts/LanguageContext'
+import { useProgress } from '../contexts/progress'
+import { useLanguage } from '../contexts/language'
 import { levels } from '../content/levels'
 import LessonView from '../components/level/LessonView'
 import QuizBlock from '../components/level/QuizBlock'
-import ExerciseBlock from '../components/level/ExerciseBlock'
+import ExerciseList from '../components/level/ExerciseList'
 
 export default function LevelPage() {
   const { id } = useParams<{ id: string }>()
   const levelId = Number(id)
-  const { levelState, completeQuiz, completeExercise, completeLevel } = useProgress()
+  const { levelState, exerciseProgress, completeQuiz, completeLevel } = useProgress()
   const { lang } = useLanguage()
   const navigate = useNavigate()
   const state = levelState(levelId)
   const level = levels.find((l) => l.id === levelId)
 
-  const [exerciseCompleted, setExerciseCompleted] = useState(state.exerciseCompleted)
-
   if (state.status === 'locked' || !level) return <Navigate to="/" replace />
 
   const quizDone = state.quizAnswered
   const isAlreadyCompleted = state.status === 'completed'
-  const canComplete = quizDone && (level.exercise === null || exerciseCompleted)
+
+  const coreExercises = level.exercises.filter((e) => e.difficulty === 'core')
+  const allCorePassed = coreExercises.every((e) => exerciseProgress(levelId, e.id).passed)
+  const canComplete = quizDone && allCorePassed
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -33,24 +33,12 @@ export default function LevelPage() {
       <LessonView level={level} lang={lang} />
 
       <div className="mt-10 border-t border-slate-700 pt-8">
-        <QuizBlock
-          questions={level.quiz}
-          lang={lang}
-          onAllCorrect={() => completeQuiz(levelId)}
-        />
+        <QuizBlock questions={level.quiz} lang={lang} onAllCorrect={() => completeQuiz(levelId)} />
       </div>
 
-      {level.exercise && (
+      {level.exercises.length > 0 && (
         <div className="mt-8 border-t border-slate-700 pt-8">
-          <ExerciseBlock
-            exercise={level.exercise}
-            lang={lang}
-            isCompleted={exerciseCompleted}
-            onComplete={() => {
-              completeExercise(levelId)
-              setExerciseCompleted(true)
-            }}
-          />
+          <ExerciseList level={level} lang={lang} />
         </div>
       )}
 
@@ -75,9 +63,13 @@ export default function LevelPage() {
         </button>
         {!canComplete && !isAlreadyCompleted && (
           <p className="text-gray-500 text-xs text-center">
-            {lang === 'fr'
-              ? "Complétez le quiz et l'exercice pour continuer."
-              : 'Complete the quiz and exercise to continue.'}
+            {!quizDone
+              ? lang === 'fr'
+                ? 'Réussissez le quiz pour continuer.'
+                : 'Pass the quiz to continue.'
+              : lang === 'fr'
+              ? 'Faites valider tous les exercices essentiels par le coach pour continuer.'
+              : 'Get every core exercise validated by the coach to continue.'}
           </p>
         )}
       </div>

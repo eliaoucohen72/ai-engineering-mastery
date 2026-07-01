@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
-import { useProgress } from './contexts/ProgressContext'
+import { useProgress } from './contexts/progress'
 import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
 

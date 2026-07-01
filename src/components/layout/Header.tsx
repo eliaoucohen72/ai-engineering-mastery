@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import ProgressBar from './ProgressBar'
-import { useLanguage } from '../../contexts/LanguageContext'
+import { useLanguage } from '../../contexts/language'
 
 export default function Header() {
   const { lang, setLang } = useLanguage()

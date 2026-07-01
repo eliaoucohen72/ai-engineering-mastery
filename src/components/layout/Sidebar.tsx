@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { clsx } from 'clsx'
-import { useProgress } from '../../contexts/ProgressContext'
-import { useLanguage } from '../../contexts/LanguageContext'
+import { useProgress } from '../../contexts/progress'
+import { useLanguage } from '../../contexts/language'
 import { levels } from '../../content/levels'
 
 const KEY_INSIGHT_ITEM = { id: 9, label: { en: 'Key Insight', fr: 'Key Insight' } }

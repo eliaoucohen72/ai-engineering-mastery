@@ -1,4 +1,4 @@
-import { useProgress } from '../../contexts/ProgressContext'
+import { useProgress } from '../../contexts/progress'
 
 export default function ProgressBar() {
   const { appState } = useProgress()

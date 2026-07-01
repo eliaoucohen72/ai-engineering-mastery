@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createHashRouter, RouterProvider } from 'react-router-dom'
 import { ProgressProvider } from './contexts/ProgressContext'
 import { LanguageProvider } from './contexts/LanguageContext'
+import { SettingsProvider } from './contexts/SettingsContext'
 import './index.css'
 import App from './App.tsx'
 import HomePage from './pages/HomePage'
@@ -29,7 +30,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ProgressProvider>
       <LanguageProvider>
-        <RouterProvider router={router} />
+        <SettingsProvider>
+          <RouterProvider router={router} />
+        </SettingsProvider>
       </LanguageProvider>
     </ProgressProvider>
   </StrictMode>,

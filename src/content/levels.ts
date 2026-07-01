@@ -40,6 +40,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['GitHub Copilot', 'Cursor', 'Windsurf', 'Claude Code (basic mode)', 'Plan mode'],
+    recap: {
+      en: [
+        'Tab complete and chat-in-IDE are the foundation — but the AI only acts on what is in its context window.',
+        'Use plan mode for any change touching more than one file; review intent before execution.',
+        'Read AI output critically: the most dangerous bugs are the ones that look exactly right.',
+      ],
+      fr: [
+        "L'autocomplète et le chat-in-IDE sont la fondation — mais l'IA n'agit que sur ce qui est dans sa fenêtre de contexte.",
+        'Utilisez le plan mode pour tout changement touchant plus d\'un fichier ; validez l\'intention avant l\'exécution.',
+        'Lisez l\'output de l\'IA de façon critique : les bugs les plus dangereux sont ceux qui semblent exactement corrects.',
+      ],
+    },
     whyItMatters: {
       en: `The shift from "writing code" to "directing code generation" fundamentally changes the cognitive load of programming. You're no longer a typist — you're a reviewer. The quality of your output is now determined not by how fast you type, but by how well you can verify what the AI produces.\n\nThe most impactful realization at this level: the bottleneck moves from creation to verification. Developers who adapt fastest are those who become excellent at reading and evaluating code they didn't write, rather than those who try to guide the AI line by line.\n\nA well-used Agent IDE reveals something critical: the AI is not intelligent about your codebase — it is informed by whatever is in its context window. This means the quality of your interactions scales directly with how well you curate that context. Level 1-2 is where you first encounter this truth.`,
       fr: `Le passage de "écrire du code" à "diriger la génération de code" change fondamentalement la charge cognitive de la programmation. Vous n'êtes plus un dactylographe — vous êtes un revieweur. La qualité de votre output est maintenant déterminée non pas par la vitesse à laquelle vous tapez, mais par votre capacité à vérifier ce que l'IA produit.\n\nLa réalisation la plus impactante à ce niveau : le goulot d'étranglement passe de la création à la vérification. Les développeurs qui s'adaptent le plus vite sont ceux qui deviennent excellents pour lire et évaluer du code qu'ils n'ont pas écrit.\n\nUn Agent IDE bien utilisé révèle quelque chose de critique : l'IA n'est pas intelligente par rapport à votre codebase — elle est informée par ce qui se trouve dans sa fenêtre de contexte. La qualité de vos interactions évolue donc directement avec la qualité du contexte que vous lui fournissez. C'est la vérité fondamentale que vous rencontrez pour la première fois aux niveaux 1-2.`,
@@ -161,7 +173,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Make a multi-file change with plan mode', fr: 'Faire une modification multi-fichiers avec le plan mode' },
+      difficulty: 'core',
       context: {
         en: "You'll install an Agent IDE and use it to make a real multi-file change with plan mode enabled.",
         fr: "Vous allez installer un Agent IDE et l'utiliser pour effectuer une vraie modification multi-fichiers avec le plan mode activé.",
@@ -188,7 +204,74 @@ export const levels: Level[] = [
         en: "You directly observe what the AI sees (and doesn't see) in your codebase. This is the foundation for everything that follows.",
         fr: "Vous observez directement ce que l'IA voit (et ne voit pas) dans votre codebase. C'est la fondation de tout ce qui suit.",
       },
+      reflectionPrompt: {
+        en: "Which files did the AI touch, and which related files did it miss? What did that reveal about the limits of its context?",
+        fr: "Quels fichiers l'IA a-t-elle touchés, et quels fichiers liés a-t-elle ratés ? Qu'est-ce que cela révèle sur les limites de son contexte ?",
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Catch a wrong Tab completion', fr: 'Intercepter une mauvaise complétion Tab' },
+      difficulty: 'guided',
+      context: {
+        en: 'A short warm-up to build the habit of reading AI output critically instead of accepting it on reflex.',
+        fr: "Un échauffement court pour prendre l'habitude de lire l'output de l'IA de façon critique plutôt que de l'accepter par réflexe.",
+      },
+      steps: {
+        en: [
+          'In any project, start writing a function and let autocomplete suggest the body.',
+          'Before pressing Tab, read the suggestion line by line.',
+          'Find at least one thing you would change (a name, an edge case, a missing check).',
+          'Either fix it or reject the suggestion and write it yourself.',
+        ],
+        fr: [
+          "Dans un projet, commencez à écrire une fonction et laissez l'autocomplète proposer le corps.",
+          'Avant d\'appuyer sur Tab, lisez la suggestion ligne par ligne.',
+          'Trouvez au moins une chose que vous changeriez (un nom, un cas limite, un check manquant).',
+          'Corrigez-la, ou rejetez la suggestion et écrivez-la vous-même.',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You stop treating completions as correct-by-default and start reviewing them as code you own.',
+        fr: 'Vous cessez de considérer les complétions comme correctes par défaut et commencez à les reviewer comme du code dont vous êtes responsable.',
+      },
+      reflectionPrompt: {
+        en: 'What exactly was wrong (or risky) in the completion you reviewed, and would you have caught it on reflex?',
+        fr: "Qu'est-ce qui clochait (ou était risqué) précisément dans la complétion que vous avez reviewée, et l'auriez-vous attrapé par réflexe ?",
+      },
+    },
+    {
+      id: 3,
+      title: { en: 'Predict the AI’s blindspot before running', fr: "Prédire l'angle mort de l'IA avant de lancer" },
+      difficulty: 'stretch',
+      context: {
+        en: 'Push your context awareness: anticipate where the AI will fail before it does.',
+        fr: 'Poussez votre conscience du contexte : anticipez où l\'IA va échouer avant qu\'elle ne le fasse.',
+      },
+      steps: {
+        en: [
+          'Pick a change that touches a widely-imported module.',
+          'BEFORE asking the AI, write down which files you predict it will forget to update.',
+          'Ask the AI in plan mode and compare its plan to your prediction.',
+          'Run it, then verify the files you predicted — were you right?',
+        ],
+        fr: [
+          'Choisissez un changement qui touche un module largement importé.',
+          "AVANT de demander à l'IA, notez quels fichiers vous prédisez qu'elle oubliera de mettre à jour.",
+          "Demandez à l'IA en plan mode et comparez son plan à votre prédiction.",
+          'Lancez, puis vérifiez les fichiers prédits — aviez-vous raison ?',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You can now predict context gaps in advance — the skill that drives everything in Level 3.',
+        fr: 'Vous savez désormais prédire les manques de contexte à l\'avance — la compétence qui pilote tout le niveau 3.',
+      },
+      reflectionPrompt: {
+        en: 'How accurate was your prediction, and what does the gap (or match) tell you about how the AI selects context?',
+        fr: "À quel point votre prédiction était-elle juste, et que vous apprend l'écart (ou la concordance) sur la façon dont l'IA sélectionne son contexte ?",
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 2 — Tab Complete & Agent IDE (Part 2) ──────────────────────────
@@ -230,6 +313,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['GitHub Copilot', 'Cursor', 'Windsurf', 'Claude Code (basic mode)', 'Plan mode'],
+    recap: {
+      en: [
+        'The AI is only as good as the context it can see — its blindspots are context gaps, not intelligence gaps.',
+        'Your job shifts from typing to verifying; read every change you accept.',
+        'The next limitation — re-explaining the same rules every session — is what Context Engineering solves.',
+      ],
+      fr: [
+        "L'IA ne vaut que le contexte qu'elle peut voir — ses angles morts sont des manques de contexte, pas d'intelligence.",
+        'Votre rôle passe de la frappe à la vérification ; lisez chaque changement que vous acceptez.',
+        'La prochaine limite — réexpliquer les mêmes règles à chaque session — est ce que le Context Engineering résout.',
+      ],
+    },
     quiz: [
       {
         question: {
@@ -282,7 +377,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Diagnose the AI’s blindspot', fr: "Diagnostiquer l'angle mort de l'IA" },
+      difficulty: 'core',
       context: {
         en: "Revisit your Level 1 exercise result and reflect on what the AI saw and didn't see.",
         fr: "Revenez sur le résultat de l'exercice du niveau 1 et réfléchissez à ce que l'IA a vu et n'a pas vu.",
@@ -307,7 +406,43 @@ export const levels: Level[] = [
         en: "You articulate the core limitation of AI coding tools and understand why Context Engineering is the next step.",
         fr: "Vous articulez la limitation fondamentale des outils IA de coding et comprenez pourquoi le Context Engineering est la prochaine étape.",
       },
+      reflectionPrompt: {
+        en: "In your own words: what single piece of information, given upfront, would have prevented the AI's blindspot? That answer is your entry point to Level 3.",
+        fr: "Dans vos mots : quelle information unique, donnée en amont, aurait évité l'angle mort de l'IA ? Cette réponse est votre porte d'entrée vers le niveau 3.",
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Write the missing instruction', fr: "Rédiger l'instruction manquante" },
+      difficulty: 'stretch',
+      context: {
+        en: 'Turn your diagnosis into a concrete instruction — the first taste of context engineering.',
+        fr: 'Transformez votre diagnostic en instruction concrète — un premier avant-goût du context engineering.',
+      },
+      steps: {
+        en: [
+          'Take the blindspot you identified in the previous exercise.',
+          'Write a single, specific instruction that would have prevented it.',
+          'Re-run a similar task with that instruction pasted at the top of your prompt.',
+          'Observe whether the AI now handles the dependency correctly.',
+        ],
+        fr: [
+          "Reprenez l'angle mort identifié dans l'exercice précédent.",
+          "Rédigez une instruction unique et spécifique qui l'aurait évité.",
+          'Relancez une tâche similaire en collant cette instruction en tête de votre prompt.',
+          "Observez si l'IA gère désormais la dépendance correctement.",
+        ],
+      },
+      expectedOutcome: {
+        en: 'You feel directly how a single well-placed instruction changes the output — the core of Level 3.',
+        fr: 'Vous ressentez directement comment une seule instruction bien placée change l\'output — le cœur du niveau 3.',
+      },
+      reflectionPrompt: {
+        en: 'What did you write, and did it work on the first try? If not, how would you make it more specific?',
+        fr: 'Qu\'avez-vous écrit, et a-t-elle fonctionné du premier coup ? Sinon, comment la rendriez-vous plus spécifique ?',
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 3 — Context Engineering ───────────────────────────────────────
@@ -351,6 +486,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['CLAUDE.md', '.cursorrules', 'AGENTS.md', 'Tool schema design', 'Context window management', 'System prompt engineering'],
+    recap: {
+      en: [
+        'A precise, tested rule beats ten vague ones — and always explain the WHY behind a rule.',
+        'When the AI is wrong, ask "what was missing from its context?" before blaming the model.',
+        'Context engineering helps this session; codifying lessons so they persist is the leap to Level 4.',
+      ],
+      fr: [
+        'Une règle précise et testée vaut mieux que dix vagues — et expliquez toujours le POURQUOI d\'une règle.',
+        'Quand l\'IA se trompe, demandez "qu\'est-ce qui manquait dans son contexte ?" avant de blâmer le modèle.',
+        'Le context engineering aide cette session ; codifier les leçons pour qu\'elles persistent est le saut vers le niveau 4.',
+      ],
+    },
     whyItMatters: {
       en: `CLAUDE.md is arguably the single highest-ROI investment in AI-assisted development. A well-crafted rules file can prevent hundreds of correction cycles across your entire team, indefinitely. Unlike code, which only benefits the feature it implements, a good rule compounds every time the AI touches your codebase.\n\nThe deeper insight: context engineering shifts the problem from "how do I correct this AI?" to "why didn't the AI have what it needed?" This mindset change is subtle but profound. When the AI makes a mistake, the first question stops being "what's wrong with the model?" and becomes "what was missing from its context?" Almost always, it's the latter — and the fix is permanent.\n\nA well-engineered context also reveals something important: the AI isn't unintelligent, it's uninformed. Give it the right context and it suddenly performs like it deeply understands your codebase. This isn't magic — it's information architecture.`,
       fr: `CLAUDE.md est sans doute l'investissement au ROI le plus élevé dans le développement assisté par IA. Un fichier de règles bien rédigé peut prévenir des centaines de cycles de correction sur toute votre équipe, indéfiniment. Contrairement au code, qui ne bénéficie qu'à la fonctionnalité qu'il implémente, une bonne règle se cumule à chaque fois que l'IA touche votre codebase.\n\nL'insight plus profond : le context engineering déplace le problème de "comment corriger cette IA ?" à "pourquoi l'IA n'avait pas ce dont elle avait besoin ?" Ce changement de mentalité est subtil mais profond. Quand l'IA se trompe, la première question cesse d'être "qu'est-ce qui ne va pas avec le modèle ?" pour devenir "qu'est-ce qui manquait dans son contexte ?" Presque toujours, c'est la seconde — et le correctif est permanent.\n\nUn contexte bien ingénié révèle également quelque chose d'important : l'IA n'est pas inintelligente, elle est désinformée. Donnez-lui le bon contexte et elle performe soudainement comme si elle comprenait profondément votre codebase. Ce n'est pas de la magie — c'est de l'architecture de l'information.`,
@@ -472,7 +619,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Write your first CLAUDE.md', fr: 'Écrire votre premier CLAUDE.md' },
+      difficulty: 'core',
       context: {
         en: "You'll create a CLAUDE.md in one of your real repositories and observe its effect on the AI's output.",
         fr: "Vous allez créer un CLAUDE.md dans un de vos dépôts réels et observer son effet sur les outputs de l'IA.",
@@ -497,7 +648,53 @@ export const levels: Level[] = [
         en: "You observe the AI following your rules without prompting. Note which rules made the biggest difference — those are the ones worth expanding.",
         fr: "Vous observez l'IA suivre vos règles sans que vous les explicitiez dans le prompt. Notez quelles règles ont eu le plus d'impact — ce sont celles qu'il vaut la peine d'étoffer.",
       },
+      reflectionPrompt: {
+        en: "Which of your rules changed the AI's behavior the most, and why? Which one had no visible effect — and was it too vague?",
+        fr: "Laquelle de vos règles a le plus changé le comportement de l'IA, et pourquoi ? Laquelle n'a eu aucun effet visible — et était-elle trop vague ?",
+      },
+      deliverable: {
+        label: {
+          en: 'Paste the CLAUDE.md (or .cursorrules) you wrote. Keep it as your starting template for future projects.',
+          fr: 'Collez le CLAUDE.md (ou .cursorrules) que vous avez écrit. Gardez-le comme modèle de départ pour vos futurs projets.',
+        },
+        placeholder: {
+          en: '# Stack\n...\n\n# Rules\n- Use Zod for all input validation...',
+          fr: '# Stack\n...\n\n# Règles\n- Utiliser Zod pour toute validation d\'entrée...',
+        },
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Test a rule until it holds', fr: 'Tester une règle jusqu\'à ce qu\'elle tienne' },
+      difficulty: 'stretch',
+      context: {
+        en: 'A rule only counts if it actually changes behaviour. Prove it — and refine it if it doesn\'t.',
+        fr: "Une règle ne compte que si elle change réellement le comportement. Prouvez-le — et affinez-la sinon.",
+      },
+      steps: {
+        en: [
+          'Take one rule from your CLAUDE.md that targets a recurring mistake.',
+          'In a fresh session, ask the AI to do something that would trigger that mistake.',
+          'If the AI still makes it, the rule is too vague — rewrite it with a concrete example.',
+          'Repeat until the AI gets it right with no extra prompting.',
+        ],
+        fr: [
+          'Prenez une règle de votre CLAUDE.md qui vise une erreur récurrente.',
+          "Dans une nouvelle session, demandez à l'IA quelque chose qui déclencherait cette erreur.",
+          "Si l'IA la commet encore, la règle est trop vague — réécrivez-la avec un exemple concret.",
+          "Répétez jusqu'à ce que l'IA réussisse sans prompt supplémentaire.",
+        ],
+      },
+      expectedOutcome: {
+        en: 'You learn the difference between a rule that reads well and a rule that works.',
+        fr: 'Vous apprenez la différence entre une règle qui se lit bien et une règle qui fonctionne.',
+      },
+      reflectionPrompt: {
+        en: 'How many iterations did it take, and what made the final version of the rule actually stick?',
+        fr: 'Combien d\'itérations a-t-il fallu, et qu\'est-ce qui a fait que la version finale de la règle a vraiment tenu ?',
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 4 — Compounding Engineering ────────────────────────────────────
@@ -541,6 +738,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['Plan-Delegate-Assess-Codify loop', 'Living rules files', 'Maintained docs/ folder', 'Stateless LLM mitigation strategies'],
+    recap: {
+      en: [
+        'The loop is PLAN → DELEGATE → ASSESS → CODIFY — the CODIFY step is what makes learning compound.',
+        'Every repeated correction is a signal: a gap in your documented knowledge, not a model failure.',
+        'Don\'t codify everything — over-specified rules become brittle. Be selective.',
+      ],
+      fr: [
+        'La boucle est PLAN → DÉLÉGUER → ÉVALUER → CODIFIER — l\'étape CODIFIER est ce qui rend l\'apprentissage cumulatif.',
+        'Chaque correction répétée est un signal : un manque dans votre documentation, pas un échec du modèle.',
+        'Ne codifiez pas tout — des règles trop spécifiées deviennent fragiles. Soyez sélectif.',
+      ],
+    },
     whyItMatters: {
       en: `Compounding engineering solves the most frustrating problem in AI-assisted development: the stateless session. Every time you start a new AI session, the model starts with zero memory of your previous work. Without an active compounding practice, you spend a significant portion of every session re-teaching the AI your project's conventions. With it, every session picks up where the last left off.\n\nThe mathematics apply literally. If a repeated correction takes 3 minutes and you encounter it twice a week, that's roughly 5 hours per year — per mistake. A rule that takes 5 minutes to codify eliminates that cost permanently, across every developer who works in that repo, for the lifetime of the project. The ROI compounds over time and scales with team size.\n\nMore subtly, the CODIFY discipline changes how you think about AI mistakes. They stop being frustrations and start being signals. Every repeated error is the system telling you: this is a gap in your documented knowledge. It's information, not failure.`,
       fr: `Le compounding engineering résout le problème le plus frustrant du développement assisté par IA : la session sans état. À chaque nouvelle session IA, le modèle repart de zéro sans mémoire de votre travail précédent. Sans une pratique active de compounding, vous passez une partie significative de chaque session à réenseigner à l'IA les conventions de votre projet. Avec elle, chaque session reprend là où la dernière s'est arrêtée.\n\nLes mathématiques s'appliquent littéralement. Si une correction répétée prend 3 minutes et que vous la rencontrez deux fois par semaine, c'est environ 5 heures par an — par erreur. Une règle qui prend 5 minutes à codifier élimine ce coût de façon permanente, pour tous les développeurs qui travaillent dans ce dépôt, pour la durée de vie du projet.\n\nPlus subtilement, la discipline CODIFIER change la façon dont vous percevez les erreurs de l'IA. Elles cessent d'être des frustrations pour devenir des signaux. Chaque erreur répétée est le système qui vous dit : voici un manque dans votre documentation. C'est de l'information, pas un échec.`,
@@ -662,7 +871,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Codify a recurring mistake', fr: 'Codifier une erreur récurrente' },
+      difficulty: 'core',
       context: {
         en: "You'll identify a recurring AI mistake in your own workflow and codify a fix.",
         fr: "Vous allez identifier une erreur récurrente de l'IA dans votre workflow et codifier un correctif.",
@@ -687,7 +900,43 @@ export const levels: Level[] = [
         en: "You experience the compounding effect directly — a correction you made once prevents the same mistake indefinitely.",
         fr: "Vous vivez directement l'effet cumulatif — une correction faite une fois prévient la même erreur indéfiniment.",
       },
+      reflectionPrompt: {
+        en: "What recurring correction did you codify, and how exactly did you phrase it? Verify in a fresh session that the AI now gets it right without being told.",
+        fr: "Quelle correction récurrente avez-vous codifiée, et comment l'avez-vous exactement formulée ? Vérifiez dans une nouvelle session que l'IA réussit désormais sans qu'on le lui dise.",
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Run one full PLAN→CODIFY loop', fr: 'Dérouler une boucle PLAN→CODIFIER complète' },
+      difficulty: 'stretch',
+      context: {
+        en: 'Practice the whole compounding loop on a single real task, ending with the CODIFY step that most people skip.',
+        fr: "Pratiquez toute la boucle cumulative sur une vraie tâche, en finissant par l'étape CODIFIER que la plupart des gens sautent.",
+      },
+      steps: {
+        en: [
+          'PLAN: pick a small task and have the AI write a plan first.',
+          'DELEGATE: let the AI execute the plan.',
+          'ASSESS: review the result and note every correction you had to make.',
+          'CODIFY: turn at least one correction into a durable rule or doc entry — do not skip this.',
+        ],
+        fr: [
+          "PLAN : choisissez une petite tâche et faites d'abord écrire un plan par l'IA.",
+          "DÉLÉGUER : laissez l'IA exécuter le plan.",
+          'ÉVALUER : reviewez le résultat et notez chaque correction que vous avez dû faire.',
+          'CODIFIER : transformez au moins une correction en règle ou entrée de doc durable — ne sautez pas cette étape.',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You internalize the loop as a habit, with CODIFY as the step that makes the next session better.',
+        fr: 'Vous intégrez la boucle comme une habitude, avec CODIFIER comme l\'étape qui rend la prochaine session meilleure.',
+      },
+      reflectionPrompt: {
+        en: 'Which correction did you codify, and why that one rather than the others you noted?',
+        fr: 'Quelle correction avez-vous codifiée, et pourquoi celle-là plutôt que les autres notées ?',
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 5 — MCP & Skills ───────────────────────────────────────────────
@@ -731,6 +980,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['MCP servers', 'Claude Code Skills', 'Subagents', 'Internal skills marketplace', 'CLI tools (e.g. agent-browser)', 'Model Context Protocol specification'],
+    recap: {
+      en: [
+        'MCP and Skills give the AI new capabilities — it stops only reasoning and starts acting on the world.',
+        'A tool is only as usable as its description; the model reads it to decide when and how to call.',
+        'Expose tools deliberately — too many choices per turn degrades the quality of tool selection.',
+      ],
+      fr: [
+        'MCP et Skills donnent à l\'IA de nouvelles capacités — elle cesse de seulement raisonner et commence à agir sur le monde.',
+        'Un outil ne vaut que sa description ; le modèle la lit pour décider quand et comment l\'appeler.',
+        'Exposez les outils délibérément — trop de choix par tour dégrade la qualité de la sélection.',
+      ],
+    },
     whyItMatters: {
       en: `Before Level 5, the AI is a powerful thinking partner — it can reason, write, and review, but it can only work with information you provide it. MCP changes this fundamentally: the AI can now act in the real world. It can query your production database, navigate a browser, search your codebase, create tickets, trigger CI jobs, and read from external APIs — without you copying and pasting data between tools.\n\nThe practical impact is a collapse of the "context-switching tax." Previously, every interaction with an external system required you to gather the data, bring it to the AI, process the response, then take the AI's output back to the tool. With MCP, the AI traverses this loop itself. The cognitive burden on you drops significantly.\n\nSkills extend this further: they transform institutional knowledge from something that lives in people's heads into versioned, shareable infrastructure. A Skill that took one engineer a day to build can save every team member hours every week, indefinitely. The economics of knowledge codification apply at full force here.`,
       fr: `Avant le niveau 5, l'IA est un puissant partenaire de réflexion — elle peut raisonner, écrire et reviewer, mais elle ne peut travailler qu'avec les informations que vous lui fournissez. MCP change cela fondamentalement : l'IA peut maintenant agir dans le monde réel. Elle peut interroger votre base de données de production, naviguer dans un navigateur, créer des tickets, déclencher des jobs CI, et lire depuis des APIs externes — sans que vous copiez-colliez des données entre des outils.\n\nL'impact pratique est l'effondrement de la "taxe de changement de contexte". Auparavant, chaque interaction avec un système externe nécessitait que vous rassembliez les données, les apportiez à l'IA, traitiez la réponse, puis rapportiez l'output de l'IA à l'outil. Avec MCP, l'IA traverse cette boucle elle-même.\n\nLes Skills étendent cela encore plus loin : elles transforment la connaissance institutionnelle de quelque chose qui vit dans les têtes des gens en infrastructure versionnée et partageable. Une Skill qui a pris un jour à un ingénieur à construire peut faire gagner à chaque membre de l'équipe des heures chaque semaine, indéfiniment.`,
@@ -852,7 +1113,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Connect an MCP server and use a Skill', fr: 'Connecter un serveur MCP et utiliser une Skill' },
+      difficulty: 'core',
       context: {
         en: "You'll connect at least one MCP server to Claude Code and use a Skill (built-in or custom).",
         fr: "Vous allez connecter au moins un serveur MCP à Claude Code et utiliser une Skill (intégrée ou personnalisée).",
@@ -877,7 +1142,63 @@ export const levels: Level[] = [
         en: "You experience the shift from a reasoning assistant to an acting agent. Note what becomes possible that wasn't before.",
         fr: "Vous vivez le passage d'un assistant qui raisonne à un agent qui agit. Notez ce qui devient possible que ne l'était pas avant.",
       },
+      reflectionPrompt: {
+        en: "What could the agent do with the tool that it could only talk about before? Where did the tool description matter for getting the call right?",
+        fr: "Qu'est-ce que l'agent a pu faire avec l'outil qu'il ne pouvait qu'évoquer avant ? Où la description de l'outil a-t-elle compté pour réussir l'appel ?",
+      },
+      deliverable: {
+        label: {
+          en: 'Paste the Skill or MCP config you wrote or used (e.g. the contents of your SKILL.md or the MCP server entry).',
+          fr: 'Collez la Skill ou la config MCP que vous avez écrite ou utilisée (ex : le contenu de votre SKILL.md ou l\'entrée du serveur MCP).',
+        },
+        placeholder: {
+          en: 'name: review\ndescription: Review code for...\n---\n...',
+          fr: 'name: review\ndescription: Vérifier le code pour...\n---\n...',
+        },
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Write a custom Skill from scratch', fr: 'Écrire une Skill personnalisée de zéro' },
+      difficulty: 'stretch',
+      context: {
+        en: 'Author your own Skill and feel how much the description drives whether the model uses it correctly.',
+        fr: 'Créez votre propre Skill et ressentez à quel point la description détermine si le modèle l\'utilise correctement.',
+      },
+      steps: {
+        en: [
+          'Identify a repetitive task you do with the AI (e.g. "review this for security", "write a conventional commit").',
+          'Write a Skill that encodes it, with a precise description of when to use it.',
+          'Trigger it and watch whether the model picks it at the right moment.',
+          'Make the description vaguer, then more precise — observe how selection accuracy changes.',
+        ],
+        fr: [
+          'Identifiez une tâche répétitive que vous faites avec l\'IA (ex : "review sécurité", "écrire un commit conventionnel").',
+          'Écrivez une Skill qui l\'encode, avec une description précise de quand l\'utiliser.',
+          'Déclenchez-la et observez si le modèle la choisit au bon moment.',
+          'Rendez la description plus vague, puis plus précise — observez comment la justesse de sélection change.',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You feel firsthand that a tool is only as usable as its description.',
+        fr: 'Vous constatez de première main qu\'un outil ne vaut que sa description.',
+      },
+      reflectionPrompt: {
+        en: 'What did wording the description vaguely vs precisely change about when the model invoked your Skill?',
+        fr: 'Qu\'est-ce que formuler la description de façon vague vs précise a changé sur le moment où le modèle a invoqué votre Skill ?',
+      },
+      deliverable: {
+        label: {
+          en: 'Paste your custom Skill (the SKILL.md or equivalent).',
+          fr: 'Collez votre Skill personnalisée (le SKILL.md ou équivalent).',
+        },
+        placeholder: {
+          en: 'name: ...\ndescription: ...\n---\n...',
+          fr: 'name: ...\ndescription: ...\n---\n...',
+        },
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 6 — Harness Engineering ───────────────────────────────────────
@@ -921,6 +1242,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['Backpressure', 'Pre-commit hooks', 'CI integration', 'Security boundaries', 'Self-validating agent loops', 'Chrome DevTools integration', 'Test harnesses'],
+    recap: {
+      en: [
+        'A harness is the feedback environment the agent runs in — tests, hooks, and CI let it check its own work.',
+        'Without a feedback signal, an agent can\'t know it failed; the check is the foundation of autonomy.',
+        'Backpressure (something that blocks bad output) is what makes it safe to let an agent run further.',
+      ],
+      fr: [
+        'Un harness est l\'environnement de feedback dans lequel l\'agent tourne — tests, hooks et CI lui permettent de vérifier son propre travail.',
+        'Sans signal de feedback, un agent ne peut pas savoir qu\'il a échoué ; la vérification est la fondation de l\'autonomie.',
+        'La backpressure (quelque chose qui bloque un mauvais output) est ce qui rend sûr de laisser un agent aller plus loin.',
+      ],
+    },
     whyItMatters: {
       en: `The harness is what separates AI assistance from AI autonomy. Without a harness, every AI-generated change requires human verification — you're still doing the cognitive work of reviewing every line, just faster. With a harness, the system verifies itself. You review the summary, not the implementation.\n\nThe deeper principle: constraints beat instructions. When you tell an agent "do A, then B, then C," you're relying on the agent's ability to track sequential state, which it does imperfectly. When you tell an agent "this test suite must pass and there must be no type errors," you've given it a verifiable success criterion it can check itself, repeatedly, without your involvement. The agent becomes self-correcting.\n\nThis is also the level that makes AI output trustworthy at scale. A harness that catches every type violation, failing test, and security boundary violation can be trusted. A review that relies on a human reading every line cannot scale beyond what one human can process per day.`,
       fr: `Le harness est ce qui sépare l'assistance IA de l'autonomie IA. Sans harness, chaque changement généré par l'IA nécessite une vérification humaine — vous faites toujours le travail cognitif de reviewer chaque ligne, juste plus vite. Avec un harness, le système se vérifie lui-même.\n\nLe principe plus profond : les contraintes battent les instructions. Quand vous dites à un agent "fais A, puis B, puis C", vous comptez sur sa capacité à suivre un état séquentiel, ce qu'il fait imparfaitement. Quand vous lui dites "cette suite de tests doit passer et il ne doit pas y avoir d'erreurs de types", vous lui avez donné un critère de succès vérifiable qu'il peut vérifier lui-même, à plusieurs reprises, sans votre intervention. L'agent devient auto-correctif.\n\nC'est aussi le niveau qui rend l'output IA fiable à l'échelle. Un harness qui capture chaque violation de type, test échoué et violation de limite de sécurité peut être approuvé. Une review qui repose sur un humain lisant chaque ligne ne peut pas dépasser ce qu'un humain peut traiter par jour.`,
@@ -1042,7 +1375,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Add backpressure to a repo', fr: 'Ajouter de la backpressure à un dépôt' },
+      difficulty: 'core',
       context: {
         en: "You'll set up at least one automated feedback mechanism that acts as backpressure for AI-generated code in one of your repos.",
         fr: "Vous allez mettre en place au moins un mécanisme de feedback automatisé qui agit comme backpressure pour le code généré par l'IA dans un de vos dépôts.",
@@ -1067,7 +1404,43 @@ export const levels: Level[] = [
         en: "You experience the difference between \"agent with feedback\" and \"agent without feedback.\" The check is the foundation for autonomous loops.",
         fr: "Vous vivez la différence entre \"agent avec feedback\" et \"agent sans feedback.\" La vérification est la fondation des boucles autonomes.",
       },
+      reflectionPrompt: {
+        en: "What feedback signal (test, linter, type-check) did you wire into the agent's loop, and how did its behavior change once it could see the result of its own work?",
+        fr: "Quel signal de feedback (test, linter, vérification de types) avez-vous branché dans la boucle de l'agent, et comment son comportement a-t-il changé une fois qu'il pouvait voir le résultat de son propre travail ?",
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Let the agent self-correct in a loop', fr: 'Laisser l\'agent s\'auto-corriger en boucle' },
+      difficulty: 'stretch',
+      context: {
+        en: 'Wire the feedback signal back to the agent so it fixes its own failures without you relaying them.',
+        fr: 'Rebranchez le signal de feedback vers l\'agent pour qu\'il corrige ses propres échecs sans que vous les relayiez.',
+      },
+      steps: {
+        en: [
+          'Give the agent a task plus the command to run your check (tests / typecheck / lint).',
+          'Instruct it to run the check, read the output, and fix until it passes.',
+          'Watch it iterate on its own failures rather than reporting them to you.',
+          'Note where it got stuck and needed a human — that boundary matters at Level 7.',
+        ],
+        fr: [
+          "Donnez à l'agent une tâche plus la commande pour lancer votre vérification (tests / types / lint).",
+          'Demandez-lui de lancer la vérification, lire la sortie, et corriger jusqu\'à ce que ça passe.',
+          'Observez-le itérer sur ses propres échecs au lieu de vous les rapporter.',
+          'Notez où il a bloqué et a eu besoin d\'un humain — cette frontière compte au niveau 7.',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You see a self-validating loop in action — the prerequisite for trusting background agents.',
+        fr: 'Vous voyez une boucle auto-validante en action — le prérequis pour faire confiance aux agents en arrière-plan.',
+      },
+      reflectionPrompt: {
+        en: 'How far did the agent get unattended, and what kind of failure still required you to step in?',
+        fr: 'Jusqu\'où l\'agent est-il allé sans surveillance, et quel type d\'échec a quand même nécessité votre intervention ?',
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 7 — Background Agents ─────────────────────────────────────────
@@ -1111,6 +1484,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['Ralph Loop', 'Dispatch', 'Ramp Inspect', 'Multi-model orchestration', 'Implementer/reviewer separation', 'Isolated agent contexts', 'Async task queues'],
+    recap: {
+      en: [
+        'Background agents turn your time into leverage — work happens while you do something else.',
+        'Separate the implementer from the reviewer: an independent pass catches what the author cannot see.',
+        'This only works on top of a solid harness — autonomy without feedback just fails faster.',
+      ],
+      fr: [
+        'Les agents en arrière-plan transforment votre temps en levier — le travail avance pendant que vous faites autre chose.',
+        'Séparez l\'implémenteur du revieweur : une passe indépendante détecte ce que l\'auteur ne peut pas voir.',
+        'Cela ne fonctionne que sur un harness solide — l\'autonomie sans feedback échoue juste plus vite.',
+      ],
+    },
     whyItMatters: {
       en: `Background agents break the fundamental constraint of AI-assisted development: that output is bounded by your time at the keyboard. With background agents, work continues while you're in meetings, sleeping, or focused elsewhere. The potential throughput multiplier — multiple agents working in parallel overnight — is not a future promise. It's available today, for teams with solid Levels 3-6 foundations.\n\nThe subtler impact is on task granularity. When you can only do one thing at a time, you batch decisions and wait until you have 2 hours to implement a feature. Background agents allow you to dispatch small, precise tasks continuously — 'add tests for this edge case,' 'refactor this function to the new pattern,' 'update these three endpoint signatures to match the new type' — and have them completed by the time you return.\n\nThe honest caveat: background agents are a force multiplier on everything — including your mistakes. An agent running unsupervised with a vague spec and no backpressure produces bad output at scale. The same agent with a precise spec, solid CLAUDE.md, and a passing test suite produces reliable output autonomously. Level 7 is the payoff of Levels 3-6, not a shortcut past them.`,
       fr: `Les agents en arrière-plan brisent la contrainte fondamentale du développement assisté par IA : que l'output est limité par votre temps au clavier. Avec des agents en arrière-plan, le travail continue pendant que vous êtes en réunion, que vous dormez ou que vous êtes concentré ailleurs. Le multiplicateur de throughput potentiel — plusieurs agents travaillant en parallèle la nuit — n'est pas une promesse future. C'est disponible aujourd'hui, pour les équipes avec des fondations solides aux niveaux 3-6.\n\nL'impact plus subtil concerne la granularité des tâches. Quand vous ne pouvez faire qu'une chose à la fois, vous regroupez les décisions et attendez d'avoir 2 heures pour implémenter une fonctionnalité. Les agents en arrière-plan vous permettent de dispatcher des tâches petites et précises en continu.\n\nLa mise en garde honnête : les agents en arrière-plan sont un multiplicateur de force sur tout — y compris vos erreurs. Un agent tournant sans supervision avec une spec vague et sans backpressure produit du mauvais output à l'échelle. Le niveau 7 est la récompense des niveaux 3-6, pas un raccourci pour les éviter.`,
@@ -1232,7 +1617,11 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: {
+    exercises: [
+    {
+      id: 1,
+      title: { en: 'Run a background agent with independent review', fr: 'Lancer un agent en arrière-plan avec review indépendante' },
+      difficulty: 'core',
       context: {
         en: "You'll configure a background agent task and use a second model as reviewer.",
         fr: "Vous allez configurer une tâche d'agent en arrière-plan et utiliser un second modèle comme revieweur.",
@@ -1259,7 +1648,43 @@ export const levels: Level[] = [
         en: "You experience async leverage — work completed without your direct involvement. You also observe why implementer/reviewer separation matters.",
         fr: "Vous vivez le levier asynchrone — du travail accompli sans votre implication directe. Vous observez aussi pourquoi la séparation implémenteur/revieweur est importante.",
       },
+      reflectionPrompt: {
+        en: "What did the background agent get right unsupervised, and what did the independent review catch that the implementer missed? What does that tell you about trusting autonomous work?",
+        fr: "Qu'est-ce que l'agent en arrière-plan a réussi sans supervision, et qu'est-ce que la review indépendante a détecté que l'implémenteur avait raté ? Que vous apprend cela sur la confiance à accorder au travail autonome ?",
+      },
     },
+    {
+      id: 2,
+      title: { en: 'Run two agents in parallel', fr: 'Lancer deux agents en parallèle' },
+      difficulty: 'stretch',
+      context: {
+        en: 'Taste real async leverage: two independent tasks progressing at once while you do something else.',
+        fr: 'Goûtez au vrai levier asynchrone : deux tâches indépendantes qui avancent en même temps pendant que vous faites autre chose.',
+      },
+      steps: {
+        en: [
+          'Pick two independent tasks that do not touch the same files.',
+          'Launch each as a separate background agent (or separate worktrees).',
+          'Step away — do unrelated work while both run.',
+          'Come back, review both with a fresh reviewer pass, and merge what passes.',
+        ],
+        fr: [
+          'Choisissez deux tâches indépendantes qui ne touchent pas les mêmes fichiers.',
+          'Lancez chacune comme un agent en arrière-plan distinct (ou des worktrees séparés).',
+          'Éloignez-vous — faites un travail sans rapport pendant que les deux tournent.',
+          'Revenez, reviewez les deux avec une passe de revieweur frais, et mergez ce qui passe.',
+        ],
+      },
+      expectedOutcome: {
+        en: 'You experience parallel leverage and the coordination cost that Level 8 is all about.',
+        fr: 'Vous vivez le levier parallèle et le coût de coordination qui est au cœur du niveau 8.',
+      },
+      reflectionPrompt: {
+        en: 'Did running two at once actually save time, or did coordination/merge overhead eat the gains? Why?',
+        fr: 'Lancer deux en parallèle a-t-il vraiment gagné du temps, ou le coût de coordination/merge a-t-il mangé les gains ? Pourquoi ?',
+      },
+    },
+    ],
   },
 
   // ─── NIVEAU 8 — Autonomous Agent Teams ────────────────────────────────────
@@ -1303,6 +1728,18 @@ export const levels: Level[] = [
       },
     },
     tools: ['Claude Code Agent Teams (experimental)', 'Peer-to-peer agent coordination protocols', 'Shared task queues', 'CI as arbiter', 'Multi-agent conflict resolution'],
+    recap: {
+      en: [
+        'The frontier: teams of agents coordinating with each other, arbitrated by shared infrastructure like CI.',
+        'Coordination is the hard problem — more agents without conflict resolution means more chaos, not more output.',
+        'Everything below still applies: a team of agents is only as good as the harness and context they share.',
+      ],
+      fr: [
+        'La frontière : des équipes d\'agents qui se coordonnent entre eux, arbitrés par une infrastructure partagée comme la CI.',
+        'La coordination est le problème difficile — plus d\'agents sans résolution de conflits, c\'est plus de chaos, pas plus d\'output.',
+        'Tout ce qui précède s\'applique encore : une équipe d\'agents ne vaut que le harness et le contexte qu\'ils partagent.',
+      ],
+    },
     whyItMatters: {
       en: `Level 8 represents a qualitative shift in how AI-assisted work is organized. Every level below it involves a human dispatcher — you define tasks, you route work, you orchestrate. At Level 8, agents coordinate among themselves: they read a shared task queue, claim work, share findings, resolve conflicts, and hand off to each other without a human in the loop.\n\nThe value proposition, when it works, is massive: a team of specialized agents working concurrently on different aspects of a problem, finishing work that would take weeks in days. The Anthropic C compiler project — 16 agents building a production-grade compiler from scratch — and the Cursor codebase migration — hundreds of agents running for weeks to migrate from Solid.js to React — are the clearest demonstrations of what this level can produce.\n\nThe honest assessment for 2026: the tooling is experimental, the failure modes are poorly understood, and the teams doing this work are building the protocols as they go. For most daily engineering work, the overhead and instability currently exceed the benefits. The value of Level 8 right now is awareness — understanding where the technology is headed, what the unsolved problems are, and how to recognize when it becomes practical for your team.`,
       fr: `Le niveau 8 représente un changement qualitatif dans la façon dont le travail assisté par IA est organisé. Chaque niveau en dessous implique un dispatcher humain — vous définissez les tâches, vous routez le travail, vous orchestrez. Au niveau 8, les agents se coordonnent entre eux : ils lisent une file de tâches partagée, revendiquent du travail, partagent des découvertes, résolvent des conflits et se transmettent le travail sans humain dans la boucle.\n\nLa proposition de valeur, quand elle fonctionne, est massive : une équipe d'agents spécialisés travaillant de façon concurrente sur différents aspects d'un problème, terminant en jours ce qui prendrait des semaines. Le projet de compilateur C d'Anthropic — 16 agents construisant un compilateur de production from scratch — et la migration de codebase de Cursor sont les démonstrations les plus claires de ce que ce niveau peut produire.\n\nL'évaluation honnête pour 2026 : les outils sont expérimentaux, les modes d'échec sont mal compris, et les équipes qui font ce travail construisent les protocoles au fur et à mesure. Pour la plupart des travaux d'ingénierie quotidiens, la surcharge et l'instabilité dépassent actuellement les bénéfices.`,
@@ -1377,6 +1814,6 @@ export const levels: Level[] = [
         },
       },
     ],
-    exercise: null,
+    exercises: [],
   },
 ]
